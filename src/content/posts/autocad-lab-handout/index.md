@@ -1,8 +1,8 @@
 ---
-title: 汤迪勇 AutoCAD 实验讲义：从工作界面到轴测图
+title: AutoCAD 实验讲义：从工作界面到轴测图
 published: 2026-11-28
 description: AutoCAD 实验课讲义完整整理版，覆盖工作界面与坐标输入、二维绘图与编辑命令、图层规划、图案填充与面域、文字表格、尺寸标注、图块属性、高效绘图工具与轴测图绘制，共 59 页讲义整理。
-tags: [AutoCAD, 实验讲义, 制图]
+tags: [AutoCAD, 制图]
 category: 学习笔记
 slug: autocad-lab-handout
 draft: false
