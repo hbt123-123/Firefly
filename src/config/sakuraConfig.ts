@@ -1,8 +1,11 @@
 import type { SakuraConfig } from "../types/config";
 
 export const sakuraConfig: SakuraConfig = {
-	// 是否启用樱花特效
+	// 是否默认启用樱花特效（默认关闭）
 	enable: false,
+
+	// 是否允许访问者在显示设置面板中自行开关樱花特效
+	switchable: true,
 
 	// 樱花数量
 	sakuraNum: 21,

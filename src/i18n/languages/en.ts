@@ -225,6 +225,10 @@ export const en: Translation = {
 	[Key.overlayBlur]: "Background Blur",
 	[Key.overlayCardOpacity]: "Card Opacity",
 
+	// Effects Settings
+	[Key.effectsSettings]: "Effects",
+	[Key.sakuraEffect]: "Sakura Effect",
+
 	// Post List Layout
 	[Key.postListLayout]: "Post List Layout",
 	[Key.postListLayoutList]: "List",

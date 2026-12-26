@@ -226,6 +226,10 @@ export const ru: Translation = {
 	[Key.overlayBlur]: "Размытие фона",
 	[Key.overlayCardOpacity]: "Прозрачность карточек",
 
+	// Настройки эффектов
+	[Key.effectsSettings]: "Эффекты",
+	[Key.sakuraEffect]: "Эффект сакуры",
+
 	// Макет списка сообщений
 	[Key.postListLayout]: "Макет списка сообщений",
 	[Key.postListLayoutList]: "Список",

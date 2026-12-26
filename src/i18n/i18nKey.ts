@@ -215,6 +215,10 @@ enum I18nKey {
 	overlayBlur = "overlayBlur",
 	overlayCardOpacity = "overlayCardOpacity",
 
+	// 特效设置
+	effectsSettings = "effectsSettings",
+	sakuraEffect = "sakuraEffect",
+
 	// 文章布局
 	postListLayout = "postListLayout",
 	postListLayoutList = "postListLayoutList",

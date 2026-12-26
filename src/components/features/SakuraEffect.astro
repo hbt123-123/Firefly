@@ -4,7 +4,7 @@ import { sakuraConfig } from "@/config";
 const config = sakuraConfig;
 ---
 
-{sakuraConfig?.enable && (
+{((sakuraConfig?.switchable ?? true) || sakuraConfig?.enable) && (
 	<script is:inline define:vars={{ sakuraConfig: config }}>
 		let windowWidth = window.innerWidth;
 		let windowHeight = window.innerHeight;
@@ -166,24 +166,23 @@ const config = sakuraConfig;
 				this.animationId = null;
 				this.img = null;
 				this.isRunning = false;
+				this.boundResize = null;
 			}
 
 			// 初始化樱花特效
 			async init() {
-				if (!this.config.enable || this.isRunning) {
+				if (this.isRunning) {
 					return;
 				}
 
-				// 创建图片对象
+				// 创建图片对象（先绑定回调再设置 src，避免缓存命中时 onload 丢失）
 				this.img = new Image();
-				this.img.src = '/assets/images/sakura.png'; // 使用樱花图片
 
 				// 等待图片加载完成
 				await new Promise((resolve, reject) => {
-					if (this.img) {
-						this.img.onload = () => resolve();
-						this.img.onerror = () => reject(new Error('Failed to load sakura image'));
-					}
+					this.img.onload = () => resolve();
+					this.img.onerror = () => reject(new Error('Failed to load sakura image'));
+					this.img.src = '/assets/images/sakura.png'; // 使用樱花图片
 				});
 
 				this.createCanvas();
@@ -203,7 +202,8 @@ const config = sakuraConfig;
 				this.ctx = this.canvas.getContext('2d');
 
 				// 监听窗口大小变化
-				window.addEventListener('resize', this.handleResize.bind(this));
+				this.boundResize = this.handleResize.bind(this);
+				window.addEventListener('resize', this.boundResize);
 			}
 
 			// 创建樱花列表
@@ -281,11 +281,16 @@ const config = sakuraConfig;
 				}
 
 				if (this.canvas) {
-					document.body.removeChild(this.canvas);
+					if (this.canvas.parentNode) {
+						this.canvas.parentNode.removeChild(this.canvas);
+					}
 					this.canvas = null;
 				}
 
-				window.removeEventListener('resize', this.handleResize.bind(this));
+				if (this.boundResize) {
+					window.removeEventListener('resize', this.boundResize);
+					this.boundResize = null;
+				}
 				this.isRunning = false;
 			}
 
@@ -316,42 +321,79 @@ const config = sakuraConfig;
 			}
 		}
 
-		// 创建全局樱花管理器实例
-		let globalSakuraManager = null;
+			// 创建全局樱花管理器实例
+			let globalSakuraManager = null;
 
-		// 初始化樱花特效
-		function initSakura(config) {
-			if (globalSakuraManager) {
-				globalSakuraManager.updateConfig(config);
-			} else {
-				globalSakuraManager = new SakuraManager(config);
-				if (config.enable) {
-					globalSakuraManager.init();
+			// 初始化樱花管理器
+			function initSakura(config) {
+				if (globalSakuraManager) {
+					globalSakuraManager.updateConfig(config);
+				} else {
+					globalSakuraManager = new SakuraManager(config);
 				}
 			}
-		}
 
-		// 樱花特效初始化
-		(function() {
-			// 全局标记，确保樱花特效只初始化一次
-			if (window.sakuraInitialized) {
-				return;
+			// 读取访问者的开关状态：localStorage 优先，其次回落到配置默认值
+			function isSakuraEnabled() {
+				try {
+					const stored = localStorage.getItem('sakuraEnabled');
+					if (stored === null) {
+						return !!sakuraConfig.enable;
+					}
+					return stored === 'true';
+				} catch (e) {
+					return !!sakuraConfig.enable;
+				}
 			}
-			
-			// 初始化樱花特效的函数
-			const setupSakura = () => {
-				if (sakuraConfig.enable && !window.sakuraInitialized) {
-					initSakura(sakuraConfig);
-					window.sakuraInitialized = true;
+
+			// 应用开关状态
+			function applySakuraEnabled(enabled) {
+				initSakura(sakuraConfig);
+				if (!globalSakuraManager) return;
+				if (enabled) {
+					globalSakuraManager.init().catch(function (e) {
+						console.warn('Sakura effect failed:', e);
+					});
+				} else {
+					globalSakuraManager.stop();
+				}
+			}
+
+			// 对外暴露控制接口，供显示设置面板调用
+			window.sakuraEffect = {
+				setEnabled: function (enabled) {
+					applySakuraEnabled(!!enabled);
+				},
+				isEnabled: function () {
+					return globalSakuraManager ? globalSakuraManager.getIsRunning() : false;
 				}
 			};
-			
-			// 页面加载完成后初始化樱花特效
-			if (document.readyState === 'loading') {
-				document.addEventListener('DOMContentLoaded', setupSakura);
-			} else {
-				setupSakura();
-			}
-		})();
-	</script>
+
+			// 监听显示设置面板派发的开关事件
+			window.addEventListener('sakuraChange', function (e) {
+				applySakuraEnabled(e && e.detail ? e.detail.enabled : isSakuraEnabled());
+			});
+
+			// 樱花特效初始化
+			(function() {
+				// 全局标记，确保樱花特效只初始化一次
+				if (window.sakuraInitialized) {
+					return;
+				}
+				window.sakuraInitialized = true;
+
+				// 页面加载完成后按访问者偏好初始化樱花特效
+				const setupSakura = () => {
+					if (isSakuraEnabled()) {
+						applySakuraEnabled(true);
+					}
+				};
+
+				if (document.readyState === 'loading') {
+					document.addEventListener('DOMContentLoaded', setupSakura);
+				} else {
+					setupSakura();
+				}
+			})();
+		</script>
 )}

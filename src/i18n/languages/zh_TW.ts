@@ -219,6 +219,10 @@ export const zh_TW: Translation = {
 	[Key.overlayBlur]: "背景模糊度",
 	[Key.overlayCardOpacity]: "卡片透明度",
 
+	// 特效設定
+	[Key.effectsSettings]: "特效設定",
+	[Key.sakuraEffect]: "櫻花特效",
+
 	// 文章佈局
 	[Key.postListLayout]: "文章佈局",
 	[Key.postListLayoutList]: "清單",

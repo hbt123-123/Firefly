@@ -224,6 +224,10 @@ export const ja: Translation = {
 	[Key.overlayBlur]: "背景ぼかし",
 	[Key.overlayCardOpacity]: "カード透明度",
 
+	// エフェクト設定
+	[Key.effectsSettings]: "エフェクト設定",
+	[Key.sakuraEffect]: "桜エフェクト",
+
 	// 投稿リストレイアウト
 	[Key.postListLayout]: "投稿リストレイアウト",
 	[Key.postListLayoutList]: "リスト",
