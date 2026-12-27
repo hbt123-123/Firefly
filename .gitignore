@@ -61,3 +61,6 @@ skills/
 
 # Project documentation
 AGENTS.md
+
+# Local video assets (uploaded to Bilibili, not committed)
+.videos/
