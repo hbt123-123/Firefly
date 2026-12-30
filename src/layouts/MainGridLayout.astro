@@ -628,6 +628,23 @@ const mobileQuality = Math.round(configQuality * 0.9);
             </a>}
 
 
+            {/* 主内容区包装器 - 包含静态栏位和swup容器，作为单个grid item */}
+            <div class={staticBarClass}>
+                {/* 分类导航栏 - 在所有页面渲染，由客户端JS控制显隐 */}
+                {siteConfig.categoryBar && <CategoryBar />}
+
+                {/* 主内容区 - 始终渲染，确保 Swup 容器存在 */}
+                <main id="swup-container" class="transition-main">
+                {/* 携带网格布局类名，用于JS更新父容器 */}
+                <div id="grid-class-carrier" data-grid-class={gridCols} class="hidden"></div>
+                {/* 为每个页面提供一个隐藏的h1标题，用于SEO和可访问性 */}
+                <h1 class="sr-only">{title}</h1>
+                <div id="content-wrapper" class="onload-animation transition-leaving">
+                    <slot></slot>
+                </div>
+            </main>
+            </div>
+
             {/* 渲染左侧边栏 - 根据position和tabletSidebar配置显示 */}
             {/*
                 如果全局配置为双侧栏(position: both)或仅左侧栏(position: left)，则使用静态容器(不被swup替换)，避免闪烁。
@@ -655,23 +672,6 @@ const mobileQuality = Math.round(configQuality * 0.9);
                 </div>
             )}
                     
-            {/* 主内容区包装器 - 包含静态栏位和swup容器，作为单个grid item */}
-            <div class={staticBarClass}>
-                {/* 分类导航栏 - 在所有页面渲染，由客户端JS控制显隐 */}
-                {siteConfig.categoryBar && <CategoryBar />}
-
-                {/* 主内容区 - 始终渲染，确保 Swup 容器存在 */}
-                <main id="swup-container" class="transition-main">
-                {/* 携带网格布局类名，用于JS更新父容器 */}
-                <div id="grid-class-carrier" data-grid-class={gridCols} class="hidden"></div>
-                {/* 为每个页面提供一个隐藏的h1标题，用于SEO和可访问性 */}
-                <h1 class="sr-only">{title}</h1>
-                <div id="content-wrapper" class="onload-animation transition-leaving">
-                    <slot></slot>
-                </div>
-            </main>
-            </div>
-
             {/* 右侧边栏 - 双侧边栏模式或仅右侧栏模式 */}
             {/*
                 如果全局配置为双侧栏(position: both)或仅右侧栏(position: right)，则使用静态容器(不被swup替换)，避免闪烁。
