@@ -160,10 +160,26 @@ comment: true
 - 酸沉降：$\mathrm{pH}<5.6$ 的降水称酸雨，我国为硫酸型；干沉降＋湿沉降。
 - 温室气体贡献（PPT 口径）：CO₂ 57%、CFCs 25%、CH₄ 12%、N₂O 6%。
 - 臭氧层破坏：CFCs 释放氯自由基，$\ce{Cl + O3 -> ClO + O2}$，$\ce{ClO + O -> Cl + O2}$，氯原子再生形成链式反应。
-- 能见度公式：$L=2.6\rho_p d_p/(K\rho)$。
-- 质量浓度与体积分数换算：**$Y(\mathrm{ppm})=X(\mathrm{mg/m^3})\times 22.4/A$**（A 为摩尔质量，g/mol；标况 22.4 L/mol）。
+- 能见度公式：
+
+  $$
+  L=\frac{2.6\rho_p d_p}{K\rho}
+  $$
+
+- 质量浓度与体积分数换算（A 为摩尔质量，g/mol；标况 22.4 L/mol）：
+
+  $$
+  Y(\mathrm{ppm})=X(\mathrm{mg/m^3})\times\frac{22.4}{A}
+  $$
+
 - 污染物排放总量＝活动水平×排放因子。
-- COHb 饱和度：$\mathrm{COHb}/\mathrm{O_2Hb}=210\times p_{\mathrm{CO}}/p_{\mathrm{O_2}}$；饱和度＝比值/(1＋比值)。
+- COHb 饱和度：
+
+  $$
+  \frac{\mathrm{COHb}}{\mathrm{O_2Hb}}=210\times\frac{p_{\mathrm{CO}}}{p_{\mathrm{O_2}}}
+  $$
+
+  饱和度＝比值/(1＋比值)。
 
 ***
 
@@ -182,35 +198,91 @@ comment: true
 - 煤的元素分析：C、H、O、N、S＋灰分、水分；可燃/反应组分是前五个，灰分和水分是惰性的。
 - 四种基准（扣不扣水、灰）：收到基 ar（含全水分）、空气干燥基 ad、干燥基 d（无水）、干燥无灰基 daf（无水无灰，即可燃基）。
 - **高位发热量 $Q_H$** 包含水蒸气凝结潜热；**低位发热量 $Q_L$** 不包含。二者差值来自**水蒸气凝结潜热**：
-  - **$Q_L=Q_H-25(9H+W)$**（kJ/kg；H、W 为收到基氢和水分含量，**以百分数代入**，如 $H=5.2$ 表示 5.2%；9 来自 1 g 氢燃烧生成 9 g 水）。
+
+  $$
+  Q_L=Q_H-25(9H+W)
+  $$
+
+  （kJ/kg；H、W 为收到基氢和水分含量，**以百分数代入**，如 $H=5.2$ 表示 5.2%；9 来自 1 g 氢燃烧生成 9 g 水）。
 
 **2.3 理论空气量 ★★★（计算基础）**
 
 - 设燃料化学式为 **$\mathrm{C_xH_yS_zO_w}$**，完全燃烧：
-  - 需氧量（mol O₂）＝**$x+y/4+z-w/2$**（碳→CO₂ 需 x；氢→H₂O 需 y/4；硫→SO₂ 需 z；燃料本身含氧 w 个原子可抵扣 w/2）。
+  - 需氧量（mol O₂）：
+
+    $$
+    x+\frac{y}{4}+z-\frac{w}{2}
+    $$
+
+    （碳→CO₂ 需 x；氢→H₂O 需 y/4；硫→SO₂ 需 z；燃料本身含氧 w 个原子可抵扣 w/2）。
   - 空气中 $\mathrm{N_2}/\mathrm{O_2}=3.78$（体积比 $79.1/20.9$），空气/O₂＝**4.78**。
-  - 理论空气量：
-    **$V^0=22.4\times4.78\times\dfrac{x+y/4+z-w/2}{12x+1.008y+32z+16w}$**，单位 m³/kg 燃料。
+  - 理论空气量（m³/kg 燃料）：
+
+    $$
+    V^0=22.4\times4.78\times\frac{x+y/4+z-w/2}{12x+1.008y+32z+16w}
+    $$
+
   - 量级检查：煤约 **4—9 m³/kg**，液体燃料约 10—11 m³/kg；算出 0.5 或 50 肯定是单位错。
 - **例 2-2**：C 77.2%、H 5.2%、N 1.2%、S 2.6%、O 5.9%、灰 7.9%。
   - 以 100 g 煤为基准：C 6.43、H 5.2、N 0.0857、S 0.0812、O 0.369 mol；除以 6.43 归一化得 **$\mathrm{CH_{0.809}N_{0.013}S_{0.013}O_{0.057}}$**。
-  - 需氧系数 $a=1+0.809/4+0.013-0.057/2=1.19$；含灰摩尔质量 $=100/6.43=15.55\ \mathrm{g/mol(C)}$。
-  - $V^0=1.19\times4.78\times22.4/15.55=8.19\ \mathrm{m^3/kg}$。
+  - 需氧系数：
+
+    $$
+    a=1+\frac{0.809}{4}+0.013-\frac{0.057}{2}=1.19
+    $$
+
+    含灰摩尔质量：
+
+    $$
+    M=\frac{100}{6.43}=15.55\ \mathrm{g/mol(C)}
+    $$
+
+  - 理论空气量：
+
+    $$
+    V^0=\frac{1.19\times4.78\times22.4}{15.55}=8.19\ \mathrm{m^3/kg}
+    $$
 
 **2.4 空气过剩系数 α ★★★**
 
 - **$\alpha$＝实际空气量/理论空气量**；一般 $\alpha>1$；$\alpha=1.2$ 表示过量空气为理论量的 **20%**。
 - 用烟气分析反算：烟气中的 N₂ 几乎全部来自空气，**进入的氧 $=0.264\times\mathrm{N_2}$**（$0.264=20.9/79.1$）；
-  - **$\alpha=1+\dfrac{\mathrm{O_2}-0.5\mathrm{CO}}{0.264\mathrm{N_2}-(\mathrm{O_2}-0.5\mathrm{CO})}$**；
-  - 若无 CO：$\alpha=1+\mathrm{O_2}/(0.264\mathrm{N_2}-\mathrm{O_2})$。
+  - 有 CO 时：
+
+    $$
+    \alpha=1+\frac{\mathrm{O_2}-0.5\mathrm{CO}}{0.264\mathrm{N_2}-(\mathrm{O_2}-0.5\mathrm{CO})}
+    $$
+
+  - 若无 CO：
+
+    $$
+    \alpha=1+\frac{\mathrm{O_2}}{0.264\mathrm{N_2}-\mathrm{O_2}}
+    $$
+
   - 教材例：CO₂ 10%、O₂ 4%、CO 1%、N₂ 85% → **$\alpha\approx1.18$**。
 
 **2.5 烟气量与浓度折算 ★★★**
 
 - 理论烟气量＝CO₂＋SO₂＋N₂＋H₂O（水蒸气三来源：氢燃烧生成水、燃料自带水、理论空气带入水，第三个最易漏）。
 - 实际烟气量＝理论烟气量＋$V^0(\alpha-1)$。
-- 实测状态换标况：**$V_N=V_s\times\dfrac{p_s}{p_N}\times\dfrac{T_N}{T_s}$**。
-- 浓度折算到统一氧含量：**$\rho_{\text{折}}=\rho_{\text{实}}\times\alpha_{\text{实}}/\alpha_{\text{折}}$**；或 **$\rho_{\text{折}}=\rho_{\text{实}}\times\dfrac{21-{(\mathrm{O_2})}_{\text{基准}}}{21-{(\mathrm{O_2})}_{\text{实测}}}$**。
+- 实测状态换标况：
+
+  $$
+  V_N=V_s\times\frac{p_s}{p_N}\times\frac{T_N}{T_s}
+  $$
+
+- 浓度折算到统一氧含量：
+
+  $$
+  \rho_{\text{折}}=\rho_{\text{实}}\times\frac{\alpha_{\text{实}}}{\alpha_{\text{折}}}
+  $$
+
+  或按氧含量折算：
+
+  $$
+  \rho_{\text{折}}=\rho_{\text{实}}\times\frac{21-{(\mathrm{O_2})}_{\text{基准}}}{21-{(\mathrm{O_2})}_{\text{实测}}}
+  $$
+
 - 常用基准氧：燃煤锅炉 9%、燃油燃气 3.5%、火电 6%（超低排放限值用 6%）。
 - **例 2-5 的两个坑**：
   1. 浓度必须按**干烟气**算（湿烟气先扣水汽：干烟气＝湿烟气×(1－H₂O 体积分数)）；
@@ -245,7 +317,13 @@ comment: true
 **3.2 大气稳定度判据（必背＋会解释因果链） ★★★**
 
 - **干绝热递减率**：$\gamma_d=0.98\ \mathrm{K/100\ m}$（$\approx0.0098\ \mathrm{K/m}$）。
-- **环境温度递减率**：$\gamma=-\Delta T/\Delta z=-(T_2-T_1)/(z_2-z_1)$（温度随高度降低时 $\gamma>0$）。
+- **环境温度递减率**：
+
+  $$
+  \gamma=-\frac{\Delta T}{\Delta z}=-\frac{T_2-T_1}{z_2-z_1}
+  $$
+
+  （温度随高度降低时 $\gamma>0$）。
 - 判据表：
 
 | 条件         | 稳定度     | 物理原因（因果链）                                                                                      |
@@ -256,7 +334,13 @@ comment: true
 | **$\gamma<0$**    | **逆温**  | 温度随高度升高，上暖下冷，强稳定，垂直混合被抑制                                                                       |
 
 - 记忆：**大于不稳定，等于中性，小于稳定，负值逆温**。
-- **位温** $\theta=T(1000/p)^{R/c_p}$：绝热过程位温守恒；θ 随高度增加→稳定，不变→中性，降低→不稳定。
+- **位温**：
+
+  $$
+  \theta=T\left(\frac{1000}{p}\right)^{R/c_p}
+  $$
+
+  绝热过程位温守恒；θ 随高度增加→稳定，不变→中性，降低→不稳定。
 - 日变化：晴天日落后到次日日出前稳定；阴天、大风中性；晴天中午不稳定。**污染事件多发生在逆温＋静风条件**。
 - 例：地面 10 ℃，300 m 处温度低于 7.06 ℃（温差＞2.94 ℃）才属于不稳定。
 
@@ -289,7 +373,13 @@ comment: true
 
 - 五个力：重力、水平气压梯度力、地转偏向力、惯性离心力、摩擦力。
 - 边界层以上：气压梯度力与地转偏向力平衡 → 地转风，平行等压线；近地面有摩擦，风与等压线成夹角；北半球风随高度右偏，形成 Ekman 螺旋，地面风与高空风夹角约 20—30°。
-- 风速廓线幂律：**$u=u_1(z/z_1)^m$**；层结越不稳定，m 越小。
+- 风速廓线幂律：
+
+  $$
+  u=u_1\left(\frac{z}{z_1}\right)^m
+  $$
+
+  层结越不稳定，m 越小。
 - 局地环流：海陆风、山谷风、城市热岛（城市温差一般 0.4—1.5 ℃，可达 3—4 ℃）。
 
 ***
@@ -325,20 +415,53 @@ comment: true
 **4.5 四个核心公式（必须会默写、会代） ★★★**
 
 1. **无界空间（实源＋像源）**
-   **$\displaystyle \rho(x,y,z)=\frac{Q}{2\pi u\sigma_y\sigma_z}\exp\!\left(-\frac{y^2}{2\sigma_y^2}\right)\left[\exp\!\left(-\frac{(z-H)^2}{2\sigma_z^2}\right)+\exp\!\left(-\frac{(z+H)^2}{2\sigma_z^2}\right)\right]$**
+
+   $$
+   \rho(x,y,z)=\frac{Q}{2\pi u\sigma_y\sigma_z}\exp\!\left(-\frac{y^2}{2\sigma_y^2}\right)\left[\exp\!\left(-\frac{(z-H)^2}{2\sigma_z^2}\right)+\exp\!\left(-\frac{(z+H)^2}{2\sigma_z^2}\right)\right]
+   $$
+
 2. **地面浓度（$z=0$）**：两项相等相加为 2，与分母 $2\pi$ 约掉
-   **$\displaystyle \rho(x,y,0)=\frac{Q}{\pi u\sigma_y\sigma_z}\exp\!\left(-\frac{y^2}{2\sigma_y^2}\right)\exp\!\left(-\frac{H^2}{2\sigma_z^2}\right)$**
+
+   $$
+   \rho(x,y,0)=\frac{Q}{\pi u\sigma_y\sigma_z}\exp\!\left(-\frac{y^2}{2\sigma_y^2}\right)\exp\!\left(-\frac{H^2}{2\sigma_z^2}\right)
+   $$
+
 3. **地面轴线浓度（$z=0$，$y=0$）**
-   **$\displaystyle \rho(x,0,0)=\frac{Q}{\pi u\sigma_y\sigma_z}\exp\!\left(-\frac{H^2}{2\sigma_z^2}\right)$**
+
+   $$
+   \rho(x,0,0)=\frac{Q}{\pi u\sigma_y\sigma_z}\exp\!\left(-\frac{H^2}{2\sigma_z^2}\right)
+   $$
+
 4. **地面最大浓度及位置**（$\sigma_y/\sigma_z$ 视为常数）
-   - 极值条件：**$\sigma_z=H/\sqrt{2}$**（由 $\sigma_z$ 反查 P-G 曲线得 $x_{\max}$）
-   - **$\displaystyle \rho_{\max}=\frac{2Q}{\pi uH^2e}\cdot\frac{\sigma_z}{\sigma_y}$**，$e=2.718$
+   - 极值条件：
+
+     $$
+     \sigma_z=\frac{H}{\sqrt{2}}
+     $$
+
+     （由 $\sigma_z$ 反查 P-G 曲线得 $x_{\max}$）
+
+   - 最大浓度：
+
+     $$
+     \rho_{\max}=\frac{2Q}{\pi uH^2e}\cdot\frac{\sigma_z}{\sigma_y},\quad e=2.718
+     $$
+
    - 结论：$\rho_{\max}$ 与 $Q$ 成正比、与 $H^2$ 成反比（**加高烟囱效果显著**）。
 
 **4.6 烟气抬升高度（Holland 公式） ★★★**
 
-- **$\Delta H=\dfrac{1}{u}\left(1.5v_sD+9.6\times10^{-3}Q_H\right)$**，m
-- **$Q_H=0.35\cdot p_a\cdot Q_s\cdot(T_s-T_a)/T_s$**，kW（$p_a$ 用 hPa，$Q_s$ 用 m³/s）
+- 烟气抬升高度（Holland 公式，m）：
+
+  $$
+  \Delta H=\frac{1}{u}\left(1.5v_sD+9.6\times10^{-3}Q_H\right)
+  $$
+
+- 烟气热释放率（kW；$p_a$ 用 hPa，$Q_s$ 用 m³/s）：
+
+  $$
+  Q_H=0.35\cdot p_a\cdot Q_s\cdot\frac{T_s-T_a}{T_s}
+  $$
 - $v_s$：烟气出口流速（m/s）；D：烟囱出口内径（m）；$T_s$、$T_a$：烟气、环境温度（K）。
 - 修正：中性适用；不稳定加 10%—20%，稳定减 10%—20%。
 - **例 4-2**：$h_s=200\ \mathrm{m}$，$D=8\ \mathrm{m}$，$v_s=16.77\ \mathrm{m/s}$，$T_s=413\ \mathrm{K}$，$T_a=293\ \mathrm{K}$，$u=4\ \mathrm{m/s}$，$p_a=978.4\ \mathrm{hPa}$，$Q_s=250\ \mathrm{m^3/s}$：
@@ -356,9 +479,14 @@ comment: true
 
 - **封闭型（上部逆温）**：逆温层底高 D，污染物在地面与逆温底之间反射。
   - $x\le x_D$：按一般高斯；
-  - $x\ge 2x_D$：垂直已均匀混合，**$\rho=\dfrac{Q}{\sqrt{2\pi}\cdot u\cdot\sigma_y\cdot D}$**；
+  - $x\ge 2x_D$：垂直已均匀混合，
+
+    $$
+    \rho=\frac{Q}{\sqrt{2\pi}\cdot u\cdot\sigma_y\cdot D}
+    $$
+
   - $x_D<x<2x_D$：取两端内插；
-  - 判断 $x_D$：令 **$\sigma_z=(D-H)/2.15$** 反查下风距离。
+  - 判断 $x_D$：令 $\sigma_z=(D-H)/2.15$ 反查下风距离。
 - **熏烟型**：逆温自下而上破坏，混合层顶扫过烟羽，地面短时高浓度；非稳态、持续不超过 2 h；源强只算进入混合层的那部分。
 - **山区**：扩散参数比平原大，稳定度提级；先横向扩散、后横向均匀。
 - **颗粒物**：用倾斜烟流，有效源高减去沉降距离 **$v_i\cdot x/u$**；约 15 μm 以上要算沉降，14 μm 以下可近似全反射。
@@ -374,15 +502,30 @@ comment: true
 **4.10 例题**
 
 - **例 4-3**：$H=60\ \mathrm{m}$，$Q=80\ \mathrm{g/s}$，$u=6\ \mathrm{m/s}$，冬季阴天（D 级），$x=500\ \mathrm{m}$，查表 $\sigma_y=35.3\ \mathrm{m}$、$\sigma_z=18.1\ \mathrm{m}$：
-  - $\rho=80/(\pi\times6\times35.3\times18.1)\times\exp(-60^2/(2\times18.1^2))\approx2.73\times10^{-5}\ \mathrm{g/m^3}=27.3\ \mathrm{\mu g/m^3}$。
+  - 代入地面轴线浓度公式：
+
+    $$
+    \rho=\frac{80}{\pi\times6\times35.3\times18.1}\times\exp\!\left(-\frac{60^2}{2\times18.1^2}\right)\approx2.73\times10^{-5}\ \mathrm{g/m^3}=27.3\ \mathrm{\mu g/m^3}
+    $$
+
 - **例 4-4（教材）**：例 4-2 条件，$Q=150\ \mathrm{g/s}$，阴天白天（D 级，城区提一级为 C 级），$H=310\ \mathrm{m}$；$\sigma_z=310/\sqrt{2}=219\ \mathrm{m}$ → 查 C 级表得 $\sigma_y$ 与 $x$；代 $\rho_{\max}$ 公式。
 - **例 4-4（课堂/作业变形，30 m 烟囱）**：
   - $h_s=30\ \mathrm{m}$，$D=0.6\ \mathrm{m}$，$v_s=20\ \mathrm{m/s}$，$T_s=405\ \mathrm{K}$，$T_a=293\ \mathrm{K}$，$u=4\ \mathrm{m/s}$，$Q_{\mathrm{SO_2}}=10\ \mathrm{mg/s}=0.01\ \mathrm{g/s}$；
   - $Q_s=20\times\pi/4\times0.6^2=5.65\ \mathrm{m^3/s}$；
   - $Q_H=0.35\times1013\times5.65\times112/405\approx555\ \mathrm{kW}$；
-  - $\Delta H=(1/4)\times(1.5\times20\times0.6+9.6\times10^{-3}\times555)=(1/4)\times(18+5.3)\approx5.8\ \mathrm{m}$；
+  - 抬升高度：
+
+    $$
+    \Delta H=\frac{1}{4}\times(1.5\times20\times0.6+9.6\times10^{-3}\times555)=\frac{1}{4}\times(18+5.3)\approx5.8\ \mathrm{m}
+    $$
+
   - $H=30+5.8=35.8\ \mathrm{m}$；
-  - D 级，取 $\sigma_z/\sigma_y=0.5$：$\rho_{\max}=2\times0.01/(\pi\times4\times35.8^2\times2.718)\times0.5\approx2.3\times10^{-7}\ \mathrm{g/m^3}=0.23\ \mathrm{\mu g/m^3}$；
+  - D 级，取 $\sigma_z/\sigma_y=0.5$：
+
+    $$
+    \rho_{\max}=\frac{2\times0.01}{\pi\times4\times35.8^2\times2.718}\times0.5\approx2.3\times10^{-7}\ \mathrm{g/m^3}=0.23\ \mathrm{\mu g/m^3}
+    $$
+
   - 位置：$\sigma_z=35.8/\sqrt{2}=25.3\ \mathrm{m}$，反查 D 级曲线得 $x_{\max}$。
   - 这一题从 4-2 到 4-4 把“抬升—有效源高—扩散参数—最大浓度”整条链走通，务必会独立复现。
 
@@ -417,26 +560,105 @@ comment: true
 
 **5.4 净化效率指标（必考计算） ★★★**
 
-- 处理气体流量：$q_V=(q_{V1}+q_{V2})/2$。
-- 漏风率：$\delta=(q_{V1}-q_{V2})/q_{V1}\times100\%$（分子是进口减出口，漏入为负）。
-- **总净化效率**：**$\eta=1-(Q_2C_2)/(Q_1C_1)$**；不漏风时简化为 **$\eta=1-C_2/C_1$**。
-- **通过率**：**$P=1-\eta=(Q_2C_2)/(Q_1C_1)$**。
-- 压力损失：$\Delta p=\zeta\rho v^2/2$（多数除尘器 1—2 kPa）。
-- **分级效率**：$\eta_i=\eta\cdot g_{3i}/g_{1i}=1-P\cdot g_{2i}/g_{1i}$；$g_{1i}$、$g_{2i}$、$g_{3i}$ 分别为进口、出口、被捕集粉尘中该粒径组分的质量分数。
-- **总效率与分级效率**：**$\eta=\sum\eta_i\cdot g_{1i}$**（或对分级效率按进口质量频率密度积分）。
+- 处理气体流量：
+
+  $$
+  q_V=\frac{q_{V1}+q_{V2}}{2}
+  $$
+
+- 漏风率（分子是进口减出口，漏入为负）：
+
+  $$
+  \delta=\frac{q_{V1}-q_{V2}}{q_{V1}}\times100\%
+  $$
+
+- **总净化效率**：
+
+  $$
+  \eta=1-\frac{Q_2C_2}{Q_1C_1}
+  $$
+
+  不漏风时简化为：
+
+  $$
+  \eta=1-\frac{C_2}{C_1}
+  $$
+
+- **通过率**：
+
+  $$
+  P=1-\eta=\frac{Q_2C_2}{Q_1C_1}
+  $$
+
+- 压力损失（多数除尘器 1—2 kPa）：
+
+  $$
+  \Delta p=\frac{\zeta\rho v^2}{2}
+  $$
+
+- **分级效率**：
+
+  $$
+  \eta_i=\eta\cdot\frac{g_{3i}}{g_{1i}}=1-P\cdot\frac{g_{2i}}{g_{1i}}
+  $$
+
+  $g_{1i}$、$g_{2i}$、$g_{3i}$ 分别为进口、出口、被捕集粉尘中该粒径组分的质量分数。
+
+- **总效率与分级效率**：
+
+  $$
+  \eta=\sum\eta_i\cdot g_{1i}
+  $$
+
+  （或对分级效率按进口质量频率密度积分）。
+
 - **分割粒径 $d_{50}$**：分级效率为 **50%** 所对应的粒径。
-- 两级串联：**$\eta=1-(1-\eta_1)(1-\eta_2)$**（穿透率相乘）。
+- 两级串联（穿透率相乘）：
+
+  $$
+  \eta=1-(1-\eta_1)(1-\eta_2)
+  $$
+
 - **例 5-5**：进口 10000 m³/h、4.2 g/m³；出口 12000 m³/h、340 mg/m³。
-  - 漏风率 $=(10000-12000)/10000=-20\%$（漏入 20%）；
-  - 不考虑漏风：$\eta=1-0.34/4.2\approx91.9\%$；
-  - 考虑漏风：$\eta=1-(0.34\times12000)/(4.2\times10000)\approx90.3\%$。
+  - 漏风率：
+
+    $$
+    \delta=\frac{10000-12000}{10000}=-20\%
+    $$
+
+    即漏入 20%。
+
+  - 不考虑漏风：
+
+    $$
+    \eta=1-\frac{0.34}{4.2}\approx91.9\%
+    $$
+
+  - 考虑漏风：
+
+    $$
+    \eta=1-\frac{0.34\times12000}{4.2\times10000}\approx90.3\%
+    $$
+
   - 易错：漏风时必须按**污染物质量流量**算，不能只比浓度。
 
 **5.5 沉降速度与捕集机理 ★★**
 
-- 斯托克斯沉降：重力－浮力＝阻力，**$v_s=d^2(\rho_p-\rho)g/(18\mu)\approx d^2\rho_p g/(18\mu)$**；适用 $\mathrm{Re}<1$。
+- 斯托克斯沉降：重力－浮力＝阻力，
+
+  $$
+  v_s=\frac{d^2(\rho_p-\rho)g}{18\mu}\approx\frac{d^2\rho_p g}{18\mu}
+  $$
+
+  适用 $\mathrm{Re}<1$。
 - 小颗粒接近气体分子平均自由程时乘**坎宁汉修正系数 C**。
-- 离心沉降：**$v_r=d^2\rho_p u_t^2/(18\mu r)$**；离心加速度可达重力几十到几百倍。
+- 离心沉降：
+
+  $$
+  v_r=\frac{d^2\rho_p u_t^2}{18\mu r}
+  $$
+
+  离心加速度可达重力几十到几百倍。
 - 三种捕集机理：
   - **惯性碰撞**：大颗粒，判据 Stokes 数 $\mathrm{St}$，适用 $d_p>1\ \mathrm{\mu m}$；
   - **机械拦截**：中等粒径，效率取决于 $d_p$ 与捕集体直径之比；
@@ -470,11 +692,18 @@ comment: true
 - **粉尘运动**：被甩向器壁 → 在气流和重力作用下沿壁面下滑 → 落入灰斗。
 - **返混/上涡流**：外旋流到锥底折返时形成的上涡流会把已分离细粉尘重新带回排气口，是效率损失来源。
 - 入口速度一般 **12—20 m/s**（太低离心力不够，太高阻力剧增、磨损严重）。
-- **压力损失**：**$\Delta p=\zeta\cdot\rho v^2/2$**（$\zeta$ 常 5—10）。
+- **压力损失**（$\zeta$ 常 5—10）：
+
+  $$
+  \Delta p=\zeta\cdot\frac{\rho v^2}{2}
+  $$
 - **分割粒径与筒体直径的平方根成正比**（D 越小效率越高）→ 工程上用**多管旋风**。
 - 影响因素六条：入口风速、筒体直径、排出管直径、筒体与锥体高度、粉尘性质、气体温度与黏度（口诀“速、径、管、高、尘、温”）。
 - **6-7 演算**：$\zeta=9.9$，$v=15\ \mathrm{m/s}$，标况空气 $\rho=1.293\ \mathrm{kg/m^3}$：
-  - $\Delta p=9.9\times1.293\times15^2/2\approx1440\ \mathrm{Pa}\approx1.44\ \mathrm{kPa}$。
+
+  $$
+  \Delta p=\frac{9.9\times1.293\times15^2}{2}\approx1440\ \mathrm{Pa}\approx1.44\ \mathrm{kPa}
+  $$
 
 **6.3 电除尘器 ★★★（机理简答＋Deutsch 计算）**
 
@@ -484,16 +713,44 @@ comment: true
   3. **迁移与捕集**：带电颗粒在电场力作用下以**驱进速度 ω** 向集尘极迁移并沉积。
   4. **清灰**：振打或水冲洗，将粉尘打落至灰斗。
 - **驱进速度**（斯托克斯阻力与电场力平衡）：
-  **$\omega=qE/(3\pi\mu d_p)$**。
+
+  $$
+  \omega=\frac{qE}{3\pi\mu d_p}
+  $$
+
 - **德意希（Deutsch，也译多依奇/道义）公式**：
-  - 推导思路：取 $dx$ 微元，捕集量＝$a\cdot dx\cdot\omega\cdot\rho\cdot dt$，气流粉尘减少量＝$-F\cdot dx\cdot d\rho$，$dt=dx/u$，积分得 $A\omega/q_V=-\ln(\rho_2/\rho_1)$；
-  - **$\eta=1-\exp(-A\omega/q_V)$**；
-  - 反算：**$A/q_V=-\ln(1-\eta)/\omega$**；
+  - 推导思路：取 $dx$ 微元，捕集量＝$a\cdot dx\cdot\omega\cdot\rho\cdot dt$，气流粉尘减少量＝$-F\cdot dx\cdot d\rho$，$dt=dx/u$，积分得：
+
+    $$
+    \frac{A\omega}{q_V}=-\ln\frac{\rho_2}{\rho_1}
+    $$
+
+  - 效率：
+
+    $$
+    \eta=1-\exp\!\left(-\frac{A\omega}{q_V}\right)
+    $$
+
+  - 反算：
+
+    $$
+    \frac{A}{q_V}=-\frac{\ln(1-\eta)}{\omega}
+    $$
+
   - 推论：效率随比集尘面积 $A/q_V$ 增大而提高；理论上永远达不到 100%；实际用**有效驱进速度 $\omega_e$**（由实测效率反算；教材表 6-4：煤粉飞灰约 0.10—0.14 m/s，细粉尘常见 0.03—0.20 m/s，例题常取 0.1 m/s）。
 - **6-10 演算**：管式电除尘，$D=0.3\ \mathrm{m}$，$L=2\ \mathrm{m}$，$q_V=0.075\ \mathrm{m^3/s}$，$E=100\ \mathrm{kV/m}$，$q=0.3\times10^{-15}\ \mathrm{C}$，$d_p=1\ \mathrm{\mu m}$，$\mu=1.8\times10^{-5}\ \mathrm{Pa\cdot s}$：
   - $A=\pi DL=\pi\times0.3\times2=1.885\ \mathrm{m^2}$；
-  - $\omega=qE/(3\pi\mu d_p)=(0.3\times10^{-15}\times10^{5})/(3\pi\times1.8\times10^{-5}\times10^{-6})\approx0.177\ \mathrm{m/s}$；
-  - $\eta=1-\exp(-1.885\times0.177/0.075)=1-e^{-4.44}\approx98.8\%$。
+  - 驱进速度：
+
+    $$
+    \omega=\frac{qE}{3\pi\mu d_p}=\frac{0.3\times10^{-15}\times10^{5}}{3\pi\times1.8\times10^{-5}\times10^{-6}}\approx0.177\ \mathrm{m/s}
+    $$
+
+  - 效率：
+
+    $$
+    \eta=1-\exp\!\left(-\frac{1.885\times0.177}{0.075}\right)=1-e^{-4.44}\approx98.8\%
+    $$
 - **6-15 演算**：原效率 95%，有效驱进速度加倍：
   - $A\omega/q_V=-\ln(0.05)=2.996$；加倍后为 **5.99**；
   - 新效率 $=1-e^{-5.99}\approx99.75\%$。
@@ -515,11 +772,40 @@ comment: true
 - 滤料耐温：涤纶＜130 ℃、诺美克斯约 200 ℃、玻纤约 260 ℃、PTFE 耐腐蚀；运行温度应高于露点 20—30 ℃，防止结露糊袋。
 - **设计计算（6-27 六问）**：
   1. **过滤速度** $v_F$：按滤料和清灰方式选取，常规袋式 0.9—1.2 m/min（逆气流反吹涤纶绒布常取更低，如 0.6—0.9 m/min，以题目/教材表为准）；
-  2. **粉尘负荷** $m$（kg/m²）：$m=c\cdot v_F\cdot t$（$c$ 入口浓度 kg/m³，$v_F$ 用 m/s，$t$ 过滤时间 s）；
-  3. **压力损失**：**$\Delta p=(\xi+\alpha m)\cdot\mu\cdot v_F$**（$\xi$ 清洁滤料阻力系数，$\alpha$ 粉尘层比阻力，$\mu$ 气体黏度，$m$ 粉尘负荷；注意单位统一）；
-  4. **最大清灰周期**：由 $\Delta p\le\Delta p_{\max}$ 反算 $m_{\max}$，再由 **$t_{\max}=m_{\max}/(c\cdot v_F)$** 求时间；
-  5. **过滤面积**：**$A=Q/(60\cdot v_F)$**（$Q$ 用 m³/h、$v_F$ 用 m/min，60 是单位换算）；
-  6. **滤袋尺寸与条数**：单袋面积 $A_1=\pi DL$（圆形袋），**$n=A/A_1$**，向上取整并校核长径比、安装空间。
+  2. **粉尘负荷** $m$（kg/m²）：
+
+     $$
+     m=c\cdot v_F\cdot t
+     $$
+
+     （$c$ 入口浓度 kg/m³，$v_F$ 用 m/s，$t$ 过滤时间 s）；
+  3. **压力损失**：
+
+     $$
+     \Delta p=(\xi+\alpha m)\cdot\mu\cdot v_F
+     $$
+
+     （$\xi$ 清洁滤料阻力系数，$\alpha$ 粉尘层比阻力，$\mu$ 气体黏度，$m$ 粉尘负荷；注意单位统一）；
+  4. **最大清灰周期**：由 $\Delta p\le\Delta p_{\max}$ 反算 $m_{\max}$，再求时间：
+
+     $$
+     t_{\max}=\frac{m_{\max}}{c\cdot v_F}
+     $$
+
+  5. **过滤面积**：
+
+     $$
+     A=\frac{Q}{60\cdot v_F}
+     $$
+
+     （$Q$ 用 m³/h、$v_F$ 用 m/min，60 是单位换算）；
+  6. **滤袋尺寸与条数**：单袋面积 $A_1=\pi DL$（圆形袋），条数：
+
+     $$
+     n=\frac{A}{A_1}
+     $$
+
+     向上取整并校核长径比、安装空间。
   - 6-27 条件：$Q=10000\ \mathrm{m^3/h}$，$c=6\ \mathrm{g/m^3}$，逆气流反吹袋式，涤纶绒布，$T\le393\ \mathrm{K}$，$\Delta p\le1200\ \mathrm{Pa}$；按上述六步顺序作答，每步带单位。
 - 电袋复合：前级电除尘捕 80% 以上粗尘，后级袋式提效，兼顾投资与稳定；超低排放常用。
 
@@ -528,7 +814,13 @@ comment: true
 - 机理：液滴、液膜、气泡等与含尘气流接触捕集；可同时降温、吸收部分气态污染物；产生废水。
 - 低能型：喷雾塔、旋风洗涤器，Δp 0.2—1.5 kPa，液气比 0.5—3 L/m³，对＞10 μm 颗粒效率 90%—95%。
 - 高能型：**文丘里洗涤器**，Δp 2.5—9 kPa，效率可达 99.5% 以上。
-- Hesketh 压损式（了解）：**$\Delta p=0.863\cdot\rho_G\cdot A^{0.133}\cdot v_T^2\cdot L^{0.78}$**（压损 $\propto$ 气速²、$\propto$ 液气比$^{0.78}$）。
+- Hesketh 压损式（了解）：
+
+  $$
+  \Delta p=0.863\cdot\rho_G\cdot A^{0.133}\cdot v_T^2\cdot L^{0.78}
+  $$
+
+  （压损 $\propto$ 气速²、$\propto$ 液气比$^{0.78}$）。
 - 6-20 思路：由允许压损反解喉管气速 → 喉管面积 $A=q_V/v_T$ → 喉管直径 → 收缩管/扩散管角度 → 前配旋风预除尘。
 
 **6.6 设计题中“除尘器”怎么写 ★★★**
@@ -552,7 +844,11 @@ comment: true
 
 **7.2 吸收 —— 亨利定律 ★★**
 
-- 三种形式：**$p^*=E\cdot x$**（$E$ 亨利系数，Pa）；**$p^*=c/H$**（$H$ 溶解度系数）；**$y^*=m\cdot x$**（$m$ 相平衡常数）；**$m=E/p$**。
+- 三种形式：
+  - 以分压与液相摩尔分数表示：$p^*=E\cdot x$（$E$ 亨利系数，Pa）；
+  - 以分压与液相浓度表示：$p^*=c/H$（$H$ 溶解度系数）；
+  - 以气相摩尔分数表示：$y^*=m\cdot x$（$m$ 相平衡常数）；
+  - 三者关系：$m=E/p$。
 - 判据：**E 越小、H 越大、m 越小，气体越易溶**。
 - 典型：NH₃ 易溶（气膜控制）；SO₂ 中等（气液膜都重要）；CO₂ 难溶（液膜控制）。
 - 温度升高，气体溶解度降低（吸收塔入口烟温低有利于吸收）。
@@ -572,7 +868,11 @@ comment: true
   - 总：$N_A=K_G(p_A-p_A^*)=K_L(c_A^*-c_A)$；
   - 界面处 $p_i$ 与 $c_i$ 满足亨利定律。
 - **总传质阻力（串联）**：
-  **$1/K_G=1/k_G+1/(H\cdot k_L)$**
+
+  $$
+  \frac{1}{K_G}=\frac{1}{k_G}+\frac{1}{H\cdot k_L}
+  $$
+
   - $1/K_G$ 为气相总传质阻力，$1/k_G$ 为气膜阻力，$1/(H\cdot k_L)$ 为液膜阻力（折算到气相）。
   - 单位统一：$k_G$ 常用 kmol/(m²·s·kPa)，$k_L$ 常用 m/s，$H$ 常用 kmol/(m³·kPa)。
 - **控制步骤判断与强化**：
@@ -580,25 +880,67 @@ comment: true
   - 若 **$1/(Hk_L)\gg1/k_G$** → **液膜控制**：应强化液相流动、提高液相传质系数 $k_L$；可采用**化学吸收**（与溶剂反应“抽走”溶质）、改进吸收装置、增大液气比等；
   - 两者相当 → 气液膜共同控制。
 - **7-3 演算**：$k_G=2.74\times10^{-7}\ \mathrm{kmol/(m^2\cdot s\cdot kPa)}$，$k_L=6.94\times10^{-5}\ \mathrm{m/s}$，$H=1.5\ \mathrm{kmol/(m^3\cdot kPa)}$：
-  - $1/k_G=1/(2.74\times10^{-7})\approx3.65\times10^{6}$；
-  - $1/(Hk_L)=1/(1.5\times6.94\times10^{-5})\approx9.61\times10^{3}$；
-  - $1/K_G\approx3.66\times10^{6}$ → **$K_G\approx2.73\times10^{-7}\ \mathrm{kmol/(m^2\cdot s\cdot kPa)}$**；
+  - 气膜阻力：
+
+    $$
+    \frac{1}{k_G}=\frac{1}{2.74\times10^{-7}}\approx3.65\times10^{6}
+    $$
+
+  - 液膜阻力：
+
+    $$
+    \frac{1}{Hk_L}=\frac{1}{1.5\times6.94\times10^{-5}}\approx9.61\times10^{3}
+    $$
+
+  - 总阻力：$1/K_G\approx3.66\times10^{6}$ → **$K_G\approx2.73\times10^{-7}\ \mathrm{kmol/(m^2\cdot s\cdot kPa)}$**；
   - 气膜阻力占 99.7% → **气膜控制**；强化措施：增大气相湍流、提高气相总传质系数。
-- 吸收塔补充（可能作为设计小问）：操作线 $Y=Y_1+(L/V)(X-X_1)$；最小液气比 $(L/V)_{\min}=(Y_1-Y_2)/(X_1^*-X_2)$，实际取 1.1—2 倍；塔高 $H=H_{OG}\cdot N_{OG}$；塔径按空塔气速（泛点 60%—80%）定；填料层每段不宜超过 6 m。
+- 吸收塔补充（可能作为设计小问）：
+  - 操作线：
+
+    $$
+    Y=Y_1+\frac{L}{V}(X-X_1)
+    $$
+
+  - 最小液气比：
+
+    $$
+    \left(\frac{L}{V}\right)_{\min}=\frac{Y_1-Y_2}{X_1^*-X_2}
+    $$
+
+    实际取 1.1—2 倍；
+  - 塔高 $H=H_{OG}\cdot N_{OG}$；塔径按空塔气速（泛点 60%—80%）定；填料层每段不宜超过 6 m。
 
 **7.4 吸附 ★★**
 
 - **物理吸附 vs 化学吸附**：范德华力/化学键；吸附热小/大；可逆/常不可逆；低温有利/需活化能；选择性弱/强。
 - 吸附剂选择：吸附容量大、选择性好、易再生、机械强度高、阻力小、来源广价格低。
 - 吸附等温线：
-  - **Freundlich**：$q=k\cdot p^{1/n}$，线性化 $\lg q=\lg k+(1/n)\lg p$（双对数直线）；
-  - **Langmuir**：$q=q_m\cdot b\cdot p/(1+b\cdot p)$，线性化 $p/q=1/(q_m b)+p/q_m$（$p/q$ 对 $p$ 为直线）。
+  - **Freundlich**：
+
+    $$
+    q=k\cdot p^{1/n}
+    $$
+
+    线性化 $\lg q=\lg k+\frac{1}{n}\lg p$（双对数直线）；
+  - **Langmuir**：
+
+    $$
+    q=\frac{q_m\cdot b\cdot p}{1+b\cdot p}
+    $$
+
+    线性化 $p/q=1/(q_m b)+p/q_m$（$p/q$ 对 $p$ 为直线）。
 - **固定床吸附与穿透曲线**：
   - 出口浓度随时间变化：开始时接近 0 → 到**穿透点**出口浓度开始明显上升 → 到**耗竭点**接近入口浓度；
   - **穿透时间**：从开始吸附到穿透点的时间（保护作用时间）；
   - 穿透点与耗竭点之间的区域为**传质区**；
   - 曲线形状、穿透点/耗竭点/穿透时间的意义要会画图说明。
-  - **希洛夫方程**：**$\tau=K(L-L_0)$**（$\tau$ 保护作用时间，$L$ 床层高度，$L_0$ 保护作用时间损失，$K$ 保护作用系数）；床层越高保护时间越长，存在不贡献保护时间的“死层”L₀。
+  - **希洛夫方程**：
+
+    $$
+    \tau=K(L-L_0)
+    $$
+
+    （$\tau$ 保护作用时间，$L$ 床层高度，$L_0$ 保护作用时间损失，$K$ 保护作用系数）；床层越高保护时间越长，存在不贡献保护时间的“死层”L₀。
 - 影响因素：温度（物理吸附低温有利）、压力/浓度、吸附剂性质与粒径、气体流速与停留时间、湿度、吸附质竞争。
 - 吸附量计算：由等温线或吸附容量（kg 吸附质/kg 吸附剂）算吸附剂用量：吸附质质量流量×吸附周期÷吸附容量，再除以堆积密度得床层体积。
 
@@ -608,14 +950,35 @@ comment: true
 - **气固催化反应步骤**（五步）：**外扩散 → 内扩散 → 吸附 → 表面反应 → 脱附**；最慢一步为控制步骤（外扩散控制说明气流湍动不足；内扩散控制说明孔道扩散受限；表面反应控制说明温度/活性不足）。
 - 失活三原因：中毒、烧结、积炭/堵塞。
 - **等温固定床设计（老师强调）**：
-  - 经验法（空速）：**$V_R=q_V/SV$**（$q_V$ 为标准状况体积流量 m³/h，$SV$ 为空间速度 h⁻¹）；或 $SV=q_{V,N}/V_R$。
-  - 动力学法（等温活塞流）：**$\displaystyle W=F_{A0}\int_0^x \frac{dx}{-r_A}$**（$W$ 为催化剂质量，kg；$F_{A0}$ 为关键组分初始摩尔流量，mol/min 或 mol/s；$-r_A$ 以 mol/(kg 催化剂·时间) 表示）；
-    - 催化剂体积 **$V_R=W/\rho_b$**（$\rho_b$ 堆积密度 kg/m³）；
+  - 经验法（空速）：
+
+    $$
+    V_R=\frac{q_V}{SV}
+    $$
+
+    （$q_V$ 为标准状况体积流量 m³/h，$SV$ 为空间速度 h⁻¹）；或 $SV=q_{V,N}/V_R$。
+  - 动力学法（等温活塞流）：
+
+    $$
+    W=F_{A0}\int_0^x \frac{dx}{-r_A}
+    $$
+
+    （$W$ 为催化剂质量，kg；$F_{A0}$ 为关键组分初始摩尔流量，mol/min 或 mol/s；$-r_A$ 以 mol/(kg 催化剂·时间) 表示）；
+    - 催化剂体积：
+
+      $$
+      V_R=\frac{W}{\rho_b}
+      $$
+
+      （$\rho_b$ 堆积密度 kg/m³）；
     - 多管反应器：单管体积 $V_1=\pi/4\cdot D^2\cdot L$；**管数 $N=V_R/V_1$**，取整后校核空速/转化率。
   - 若速率以体积基准（mol/(m³ 催化剂·s)）给出，则直接对体积积分得 $V_R$，注意“速率基准”与装填量基准一致。
 - **7-20 完整演算**：处理量 $F_{A0}=250\ \mathrm{mol/min}$，转化率 $x=74\%$，管长 $L=6.1\ \mathrm{m}$、内径 $D=3.8\ \mathrm{cm}$，速率 $-r_A=0.15(1-x)$ mol/(kg 催化剂·min)，堆积密度 $\rho_b=580\ \mathrm{kg/m^3}$：
-  - **$\displaystyle W=F_{A0}\int_0^{0.74}\frac{dx}{0.15(1-x)}=\frac{250}{0.15}\times\left[-\ln(1-0.74)\right]$**
-    $=1666.7\times1.347\approx2245\ \mathrm{kg}$；
+  - 催化剂质量：
+
+    $$
+    W=F_{A0}\int_0^{0.74}\frac{dx}{0.15(1-x)}=\frac{250}{0.15}\times\left[-\ln(1-0.74)\right]=1666.7\times1.347\approx2245\ \mathrm{kg}
+    $$
   - $V_R=W/\rho_b=2245/580\approx3.87\ \mathrm{m^3}$；
   - 单管体积 $V_1=(\pi/4)\times0.038^2\times6.1\approx6.92\times10^{-3}\ \mathrm{m^3}$；
   - 管数 $N=3.87/(6.92\times10^{-3})\approx560$ 根（取整并校核）。
@@ -637,7 +1000,12 @@ comment: true
 - 物理洗煤：重介质、跳汰、浮选，主要脱无机硫（黄铁矿）；化学法、微生物法可脱部分有机硫但成本高/周期长。
 - 流化床燃烧脱硫：煤与石灰石一起流化，床温 **850—950 ℃**；
   - $\ce{CaCO3 -> CaO + CO2}$；**$\ce{CaO + SO2 + 1/2O2 -> CaSO4}$**；
-  - **8-3 经验式**：$\eta=1-\exp(-0.78R)$（$R$ 为 Ca/S 摩尔比）：
+  - **8-3 经验式**（$R$ 为 Ca/S 摩尔比）：
+
+    $$
+    \eta=1-\exp(-0.78R)
+    $$
+
     - $\eta=75\%$ → $R=-\ln0.25/0.78\approx1.78$；
     - $\eta=90\%$ → $R=-\ln0.10/0.78\approx2.95$；
   - 特点：炉内直接固硫、系统简单、NOₓ 低；但脱硫剂利用率低、Ca/S 高、飞灰量大、效率一般 80%—90%，难达超低排放，需尾部补脱硫。
@@ -722,7 +1090,14 @@ comment: true
    - 灰渣与脱硫污泥一起排放：总废渣量 $=435.4+77\approx512.4\ \mathrm{kg}\approx0.51\ \mathrm{t/t}$ 煤。
 
 - **四个易错点**：石灰石、石膏都以**去除的 SO₂**（不是生成的 SO₂）为基准；过量 30% 是理论量×1.3；石灰石要**除纯度**；污泥要**除固体含量 0.4**、灰渣另外加。
-- 通用式：石灰石耗量＝去除 SO₂ 质量×(100/64)×(Ca/S)÷石灰石纯度；石膏产量＝去除 SO₂ 质量×(172/64)（若全部生成二水石膏）。
+- 通用式（若全部生成二水石膏）：
+
+  $$
+  m_{\mathrm{CaCO_3}}=\frac{m_{\mathrm{SO_2,rem}}\times\frac{100}{64}\times(\mathrm{Ca/S})}{\eta_{\mathrm{purity}}},\qquad m_{\mathrm{gypsum}}=m_{\mathrm{SO_2,rem}}\times\frac{172}{64}
+  $$
+
+  其中 $m_{\mathrm{SO_2,rem}}$ 为去除的 SO₂ 质量，$\eta_{\mathrm{purity}}$ 为石灰石纯度。
+
 - **8-2 思路**：由煤质按第 2 章算理论空气量、实际烟气量 → 算 SO₂、CO₂、H₂O、O₂、N₂、HCl 体积分数 → 分别换算 530 K（除尘器出口）和 350 K（换热器出口）下的工况流量与组成；注意**先算标况量，再分别换算工况量**，标况烟气量不变。
 
 ***
@@ -751,9 +1126,19 @@ comment: true
 
 - **原理**：在催化剂作用下，还原剂（NH₃、尿素等）**选择性地**将 NOₓ 还原为 N₂ 和 H₂O；“选择性”指 NH₃ 优先与 NOₓ 反应，而不是与烟气中大量 O₂ 反应。
 - **主反应**：
-  - **$\ce{4NH3 + 4NO + O2 -> 4N2 + 6H2O}$**
-  - $\ce{4NH3 + 2NO2 + O2 -> 3N2 + 6H2O}$
-  - $\ce{8NH3 + 6NO2 -> 7N2 + 12H2O}$
+
+  $$
+  \ce{4NH3 + 4NO + O2 -> 4N2 + 6H2O}
+  $$
+
+  $$
+  \ce{4NH3 + 2NO2 + O2 -> 3N2 + 6H2O}
+  $$
+
+  $$
+  \ce{8NH3 + 6NO2 -> 7N2 + 12H2O}
+  $$
+
 - **催化剂**：工业常用 **V₂O₅-WO₃(MoO₃)/TiO₂**；V₂O₅ 活性组分，TiO₂ 锐钛矿载体（抑制 SO₂ 氧化），WO₃/MoO₃ 助剂（提高活性和热稳定性）；型式有蜂窝式、板式、波纹板式。
 - **温度窗口**：约 **290—430 ℃**（教材常写 300—400 ℃；V₂O₅ 基催化剂在 350—450 ℃活性最高）；低于窗口则活性不足、氨逃逸，过高则 NH₃ 被氧化生成 NO、且催化剂烧结。
 - **氨氮比（NH₃/NOₓ）影响**（老师专门放的 PPT）：
@@ -762,9 +1147,28 @@ comment: true
   - 故取适宜范围，通常摩尔比 **0.8—0.85**（最大不超过 1.05）。
 - 其他参数：空间速度设计常取 **2500—3000 h⁻¹**（60%—90% 效率范围可选 2200—7000 h⁻¹）；烟气流速 4—6 m/s；催化剂 2—5 层；氨逃逸≤2.5 mg/m³；系统阻力＜1400 Pa；脱硝效率 50%—90%。
 - **主要副反应/二次污染**：
-  - NH₃ 被氧化：$\ce{4NH3 + 5O2 -> 4NO + 6H2O}$（降低效率、产生 NO）；
-  - SO₂ 氧化：$\ce{2SO2 + O2 -> 2SO3}$；
-  - 生成硫酸铵/硫酸氢铵：$\ce{NH3 + SO3 + H2O -> NH4HSO4}$；$\ce{2NH3 + SO3 + H2O -> (NH4)2SO4}$ → 堵塞催化剂和空预器；
+  - NH₃ 被氧化（降低效率、产生 NO）：
+
+    $$
+    \ce{4NH3 + 5O2 -> 4NO + 6H2O}
+    $$
+
+  - SO₂ 氧化：
+
+    $$
+    \ce{2SO2 + O2 -> 2SO3}
+    $$
+
+  - 生成硫酸铵/硫酸氢铵（堵塞催化剂和空预器）：
+
+    $$
+    \ce{NH3 + SO3 + H2O -> NH4HSO4}
+    $$
+
+    $$
+    \ce{2NH3 + SO3 + H2O -> (NH4)2SO4}
+    $$
+
   - 废催化剂需再生或安全处置；液氨有安全风险。
 - 布置：高粉尘（省煤器后、空预器前，主流）、低粉尘（热端电除尘后）、尾部（脱硫后，需再热）。
 
@@ -773,10 +1177,30 @@ comment: true
 - **原理**：不用催化剂，在炉膛高温区喷入还原剂（氨水或尿素），选择性还原 NOₓ 为 N₂ 和 H₂O。
 - **温度窗口**：**930—1090 ℃**（温度过高 NH₃ 被氧化成 NO，过低反应不完全、氨逃逸大）。
 - **反应**：
-  - **$\ce{4NH3 + 6NO -> 5N2 + 6H2O}$**
-  - 尿素分解／总反应：**$\ce{CO(NH2)2 + 2NO + 1/2O2 -> 2N2 + CO2 + 2H2O}$**（1 mol 尿素还原 2 mol NO；实际尿素/NO 摩尔比常＞1）
-  - 尿素在高温下迅速分解：$\ce{CO(NH2)2 + H2O -> 2NH3 + CO2}$（或生成 HNCO 再水解）
-  - 潜在副反应：$\ce{4NH3 + 5O2 -> 4NO + 6H2O}$（高温氨氧化）；N₂O 生成等。
+
+  $$
+  \ce{4NH3 + 6NO -> 5N2 + 6H2O}
+  $$
+
+  - 尿素分解／总反应（1 mol 尿素还原 2 mol NO；实际尿素/NO 摩尔比常＞1）：
+
+    $$
+    \ce{CO(NH2)2 + 2NO + 1/2O2 -> 2N2 + CO2 + 2H2O}
+    $$
+
+  - 尿素在高温下迅速分解（或生成 HNCO 再水解）：
+
+    $$
+    \ce{CO(NH2)2 + H2O -> 2NH3 + CO2}
+    $$
+
+  - 潜在副反应（高温氨氧化）：
+
+    $$
+    \ce{4NH3 + 5O2 -> 4NO + 6H2O}
+    $$
+
+    N₂O 生成等。
 - **特点**：不用催化剂、投资低、安装快；但效率较低 **30%—60%**（大机组往往只有 30%，小机组可＞60%），还原剂用量是 SCR 的 **3—4 倍**，氨逃逸大。
 - **SCR 与 SNCR 对比（简答必背）**：
 
@@ -841,10 +1265,29 @@ comment: true
 - **泡点温度**：**液态**混合物升高温度，出现**第一个气泡**时的温度（此时废气组分完全冷凝在液相中）。
 - **冷凝温度**一般在露点与泡点之间；**越接近泡点温度，净化效果越好**（残留气相浓度越低）。
 - 蒸气压与温度关系：
-  - Clausius-Clapeyron：$\ln(p_2/p_1)=-(\Delta H_v/R)(1/T_2-1/T_1)$；
-  - Antoine：$\lg p=A-B/(C+t)$；
-  - **拉乌尔定律**：$p_i=x_i\cdot p_i^*$（混合液中各组分的分压＝摩尔分数×该组分饱和蒸气压）；
-  - 气相摩尔分数：$y_i=p_i/P_{\text{total}}$（分母是总压，不是各分压之和）。
+  - Clausius-Clapeyron：
+
+    $$
+    \ln\frac{p_2}{p_1}=-\frac{\Delta H_v}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)
+    $$
+
+  - Antoine：
+
+    $$
+    \lg p=A-\frac{B}{C+t}
+    $$
+
+  - **拉乌尔定律**（混合液中各组分的分压＝摩尔分数×该组分饱和蒸气压）：
+
+    $$
+    p_i=x_i\cdot p_i^*
+    $$
+
+  - 气相摩尔分数（分母是总压，不是各分压之和）：
+
+    $$
+    y_i=\frac{p_i}{P_{\text{total}}}
+    $$
 - **10-2 演算**：40 ℃，苯 30%、甲苯 70%（摩尔分数），总压 101.325 kPa；40 ℃饱和蒸气压苯≈24.3 kPa、甲苯≈7.9 kPa：
   - $p_{\text{苯}}=0.3\times24.3=7.29\ \mathrm{kPa}$；$p_{\text{甲苯}}=0.7\times7.9=5.53\ \mathrm{kPa}$；
   - $y_{\text{苯}}=7.29/101.325\approx7.2\%$；$y_{\text{甲苯}}=5.53/101.325\approx5.5\%$。
@@ -858,11 +1301,33 @@ comment: true
 - 原理：把废气升温，使 VOC（多为碳氢化合物）氧化分解为 CO₂ 和 H₂O；同样遵循**三 T**：**适宜温度、足够停留时间、充分湍流混合**。
 - 温度参考：直接燃烧约 1100 ℃；热力焚烧 700—1100 ℃、停留 0.5—1 s；催化燃烧 300—450 ℃（无火焰、能耗低，但怕尘、雾滴、中毒）。
 - **反应动力学**（题目常给一级）：
-  - $-\mathrm{d}\rho_{\mathrm{VOC}}/\mathrm{d}t=k\cdot\rho_{\mathrm{VOC}}$；
-  - **等温一级**：$\rho/\rho_0=\exp(-kt)$；转化率 $X=1-\exp(-kt)$；剩余率 $1-X=\exp(-kt)$；
-  - 达到转化率 $X$ 所需时间：**$t=-\ln(1-X)/k$**；
+  - 速率方程：
+
+    $$
+    -\frac{\mathrm{d}\rho_{\mathrm{VOC}}}{\mathrm{d}t}=k\cdot\rho_{\mathrm{VOC}}
+    $$
+
+  - **等温一级**：
+
+    $$
+    \frac{\rho}{\rho_0}=\exp(-kt)
+    $$
+
+    转化率 $X=1-\exp(-kt)$；剩余率 $1-X=\exp(-kt)$；
+  - 达到转化率 $X$ 所需时间：
+
+    $$
+    t=-\frac{\ln(1-X)}{k}
+    $$
+
   - 例：去除 99% → $t=-\ln0.01/k=4.605/k$；99.9% → $6.908/k$。
-  - **阿累尼乌斯方程**：**$k=A\cdot\exp(-E/RT)$**（$k$ 随 $T$ 指数增大；$T$ 为 K，$E$ 为活化能 J/mol，$R=8.314\ \mathrm{J/(mol\cdot K)}$）。
+  - **阿累尼乌斯方程**：
+
+    $$
+    k=A\cdot\exp\!\left(-\frac{E}{RT}\right)
+    $$
+
+    （$k$ 随 $T$ 指数增大；$T$ 为 K，$E$ 为活化能 J/mol，$R=8.314\ \mathrm{J/(mol\cdot K)}$）。
   - 若为非一级：$-d\rho/dt=k\rho^n$，注意 $n$ 对 VOC 的级数（氧过量时近似对 VOC 为 $n$ 级）。
 - 设计要点：
   - 由要求去除率 $X$ 和给定温度（$k$）求所需停留时间 $t$ → 燃烧室有效容积 **$V=q_V\cdot t$**（$q_V$ 为实际工况烟气量，注意温度修正）；
@@ -1131,12 +1596,40 @@ comment: true
 
 **解**：
 
-1. 以 100 g 煤为基准：$n_{\mathrm{C}}=77.2/12=6.43$；$n_{\mathrm{H}}=5.2/1=5.2$；$n_{\mathrm{N}}=1.2/14=0.0857$；$n_{\mathrm{S}}=2.6/32=0.0812$；$n_{\mathrm{O}}=5.9/16=0.369\ \mathrm{mol}$。
+1. 以 100 g 煤为基准，各元素摩尔数：
+
+   $$
+   n_{\mathrm{C}}=\frac{77.2}{12}=6.43,\qquad n_{\mathrm{H}}=\frac{5.2}{1}=5.2,\qquad n_{\mathrm{N}}=\frac{1.2}{14}=0.0857
+   $$
+
+   $$
+   n_{\mathrm{S}}=\frac{2.6}{32}=0.0812,\qquad n_{\mathrm{O}}=\frac{5.9}{16}=0.369\ \mathrm{mol}
+   $$
+
 2. 除以 6.43 归一化：**$\mathrm{CH_{0.809}N_{0.013}S_{0.013}O_{0.057}}$**。
-3. 需氧系数 **$a=1+0.809/4+0.013-0.057/2=1.19$**。
-4. 含灰摩尔质量 $=100/6.43=15.55\ \mathrm{g/mol(C)}$。
-5. **$V^0=22.4\times4.78\times1.19/15.55=8.19\ \mathrm{m^3/kg}$**（L/g→m³/kg）。
-6. **$\alpha=1+\dfrac{\mathrm{O_2}-0.5\mathrm{CO}}{0.264\mathrm{N_2}-(\mathrm{O_2}-0.5\mathrm{CO})}=1+(4-0.5)/(0.264\times85-3.5)=1+3.5/18.94\approx1.18$**。
+3. 需氧系数：
+
+   $$
+   a=1+\frac{0.809}{4}+0.013-\frac{0.057}{2}=1.19
+   $$
+
+4. 含灰摩尔质量：
+
+   $$
+   M=\frac{100}{6.43}=15.55\ \mathrm{g/mol(C)}
+   $$
+
+5. 理论空气量（L/g→m³/kg）：
+
+   $$
+   V^0=22.4\times4.78\times\frac{1.19}{15.55}=8.19\ \mathrm{m^3/kg}
+   $$
+
+6. 空气过剩系数：
+
+   $$
+   \alpha=1+\frac{\mathrm{O_2}-0.5\mathrm{CO}}{0.264\mathrm{N_2}-(\mathrm{O_2}-0.5\mathrm{CO})}=1+\frac{4-0.5}{0.264\times85-3.5}=1+\frac{3.5}{18.94}\approx1.18
+   $$
 
 **变形**：给 α 和燃料组成求实际烟气量；给烟气组成反求 α；把 4.78 写成 4.76 会与教材答案有偏差——按教材取 **4.78（$\mathrm{N_2/O_2}=3.78$）**。
 
@@ -1146,11 +1639,26 @@ comment: true
 
 **解**：
 
-1. 公式：$\rho(x,0,0)=Q/(\pi u\sigma_y\sigma_z)\cdot\exp(-H^2/2\sigma_z^2)$。
-2. 代入：$\rho=80/(\pi\times6\times35.3\times18.1)\times\exp(-60^2/(2\times18.1^2))$。
+1. 公式：
+
+   $$
+   \rho(x,0,0)=\frac{Q}{\pi u\sigma_y\sigma_z}\cdot\exp\!\left(-\frac{H^2}{2\sigma_z^2}\right)
+   $$
+
+2. 代入：
+
+   $$
+   \rho=\frac{80}{\pi\times6\times35.3\times18.1}\times\exp\!\left(-\frac{60^2}{2\times18.1^2}\right)
+   $$
+
 3. 计算：分母 $\approx12044$；前项 $\approx6.64\times10^{-3}\ \mathrm{g/m^3}$；指数项 $\exp(-5.495)\approx4.11\times10^{-3}$。
-4. **$\rho\approx2.73\times10^{-5}\ \mathrm{g/m^3}=27.3\ \mathrm{\mu g/m^3}$**。
-5. 若求非轴线地面浓度，再乘 $\exp(-y^2/2\sigma_y^2)$。
+4. 结果：
+
+   $$
+   \rho\approx2.73\times10^{-5}\ \mathrm{g/m^3}=27.3\ \mathrm{\mu g/m^3}
+   $$
+
+5. 若求非轴线地面浓度，再乘 $\exp\!\left(-\frac{y^2}{2\sigma_y^2}\right)$。
 
 **变形**：给 x 和稳定度查 σ；给地面浓度反求 Q；求最大浓度（见计算 3）；把“冬季阴天”换成“夏季晴天下午”→ 稳定度变 B 级，σ 值变化。
 
@@ -1160,12 +1668,37 @@ comment: true
 
 **解**：
 
-1. 烟气量 **$Q_s=v_s\cdot\pi D^2/4=20\times\pi\times0.6^2/4\approx5.65\ \mathrm{m^3/s}$**。
-2. 热释放率 **$Q_H=0.35p_aQ_s(T_s-T_a)/T_s=0.35\times1013\times5.65\times112/405\approx555\ \mathrm{kW}$**。
-3. 抬升 **$\Delta H=(1/u)(1.5v_sD+9.6\times10^{-3}Q_H)=(1/4)(1.5\times20\times0.6+9.6\times10^{-3}\times555)=(1/4)(18+5.33)\approx5.8\ \mathrm{m}$**。
-4. 有效源高 **$H=30+5.8=35.8\ \mathrm{m}$**。
-5. 最大浓度：**$\sigma_z=H/\sqrt{2}=25.3\ \mathrm{m}$**（反查 D 级 P-G 曲线得 $x_{\max}$）。
-6. **$\rho_{\max}=2Q/(\pi uH^2e)\cdot(\sigma_z/\sigma_y)=2\times0.01/(\pi\times4\times35.8^2\times2.718)\times0.5\approx2.3\times10^{-7}\ \mathrm{g/m^3}=0.23\ \mathrm{\mu g/m^3}$**。
+1. 烟气量：
+
+   $$
+   Q_s=\frac{v_s\cdot\pi D^2}{4}=\frac{20\times\pi\times0.6^2}{4}\approx5.65\ \mathrm{m^3/s}
+   $$
+
+2. 热释放率：
+
+   $$
+   Q_H=0.35\,\frac{p_aQ_s(T_s-T_a)}{T_s}=0.35\times\frac{1013\times5.65\times112}{405}\approx555\ \mathrm{kW}
+   $$
+
+3. 抬升高度：
+
+   $$
+   \Delta H=\frac{1}{u}\left(1.5v_sD+9.6\times10^{-3}Q_H\right)=\frac{1}{4}\left(1.5\times20\times0.6+9.6\times10^{-3}\times555\right)=\frac{1}{4}(18+5.33)\approx5.8\ \mathrm{m}
+   $$
+
+4. 有效源高：$H=30+5.8=35.8\ \mathrm{m}$。
+5. 最大浓度位置：
+
+   $$
+   \sigma_z=\frac{H}{\sqrt{2}}=25.3\ \mathrm{m}
+   $$
+
+   （反查 D 级 P-G 曲线得 $x_{\max}$）。
+6. 最大地面浓度：
+
+   $$
+   \rho_{\max}=\frac{2Q}{\pi uH^2e}\cdot\frac{\sigma_z}{\sigma_y}=\frac{2\times0.01}{\pi\times4\times35.8^2\times2.718}\times0.5\approx2.3\times10^{-7}\ \mathrm{g/m^3}=0.23\ \mathrm{\mu g/m^3}
+   $$
 
 **变形**：给 200 m 烟囱、$Q_s$、$T_s$ 等先算 $Q_H$、$\Delta H$（例 4-2 得 $H=310\ \mathrm{m}$），再与 $Q=150\ \mathrm{g/s}$ 结合求 $\rho_{\max}$（教材例 4-4）；或给最大浓度反求 $Q$、$H$。
 
@@ -1175,29 +1708,73 @@ comment: true
 
 **解**：
 
-1. 漏风率 **$\delta=(Q_1-Q_2)/Q_1\times100\%=(10000-12000)/10000=-20\%$**（漏入 20%）。
-2. 不考虑漏风：**$\eta=1-C_2/C_1=1-0.34/4.2\approx91.9\%$**；$P=8.1\%$。
-3. 考虑漏风：**$\eta=1-Q_2C_2/(Q_1C_1)=1-(12000\times0.34)/(10000\times4.2)=1-4080/42000\approx90.3\%$**；$P\approx9.7\%$。
-4. 分级效率：$\eta_i=\eta\cdot g_{3i}/g_{1i}$；总效率 $\eta=\sum\eta_i g_{1i}$；$d_{50}$ 为 $\eta_i=50\%$ 对应粒径；两级串联 $\eta=1-(1-\eta_1)(1-\eta_2)$。
+1. 漏风率：
+
+   $$
+   \delta=\frac{Q_1-Q_2}{Q_1}\times100\%=\frac{10000-12000}{10000}=-20\%
+   $$
+
+   （漏入 20%）。
+2. 不考虑漏风：
+
+   $$
+   \eta=1-\frac{C_2}{C_1}=1-\frac{0.34}{4.2}\approx91.9\%
+   $$
+
+   $P=8.1\%$。
+3. 考虑漏风：
+
+   $$
+   \eta=1-\frac{Q_2C_2}{Q_1C_1}=1-\frac{12000\times0.34}{10000\times4.2}=1-\frac{4080}{42000}\approx90.3\%
+   $$
+
+   $P\approx9.7\%$。
+4. 分级效率 $\eta_i=\eta\cdot g_{3i}/g_{1i}$；总效率 $\eta=\sum\eta_i g_{1i}$；$d_{50}$ 为 $\eta_i=50\%$ 对应粒径；两级串联 $\eta=1-(1-\eta_1)(1-\eta_2)$。
 
 **变形**：给分级效率和进口粒径分布求总效率；给总效率和出口分布求分级效率；给两级效率求串联总效率。
 
 #### 计算 5（第 6 章，6-7、6-10、6-15 型）旋风压损与电除尘效率
 
 **（1）6-7 旋风压损**：$\zeta=9.9$，入口风速 $v=15\ \mathrm{m/s}$，标况空气 $\rho=1.293\ \mathrm{kg/m^3}$：
-**$\Delta p=\zeta\rho v^2/2=9.9\times1.293\times225/2\approx1440\ \mathrm{Pa}\approx1.44\ \mathrm{kPa}$**。
+
+$$
+\Delta p=\frac{\zeta\rho v^2}{2}=\frac{9.9\times1.293\times225}{2}\approx1440\ \mathrm{Pa}\approx1.44\ \mathrm{kPa}
+$$
 
 **（2）6-10 电除尘**：管式电除尘 $D=0.3\ \mathrm{m}$，$L=2\ \mathrm{m}$，$q_V=0.075\ \mathrm{m^3/s}$，$E=100\ \mathrm{kV/m}$，$q=0.3\times10^{-15}\ \mathrm{C}$，$d_p=1\ \mathrm{\mu m}$，$\mu=1.8\times10^{-5}\ \mathrm{Pa\cdot s}$：
 
-1. 集尘面积 **$A=\pi DL=\pi\times0.3\times2=1.885\ \mathrm{m^2}$**；
-2. 驱进速度 **$\omega=qE/(3\pi\mu d_p)=(0.3\times10^{-15}\times10^5)/(3\pi\times1.8\times10^{-5}\times10^{-6})\approx0.177\ \mathrm{m/s}$**；
-3. **$\eta=1-\exp(-A\omega/q_V)=1-\exp(-1.885\times0.177/0.075)=1-e^{-4.44}\approx98.8\%$**。
+1. 集尘面积：
+
+   $$
+   A=\pi DL=\pi\times0.3\times2=1.885\ \mathrm{m^2}
+   $$
+
+2. 驱进速度：
+
+   $$
+   \omega=\frac{qE}{3\pi\mu d_p}=\frac{0.3\times10^{-15}\times10^5}{3\pi\times1.8\times10^{-5}\times10^{-6}}\approx0.177\ \mathrm{m/s}
+   $$
+
+3. 效率：
+
+   $$
+   \eta=1-\exp\!\left(-\frac{A\omega}{q_V}\right)=1-\exp\!\left(-\frac{1.885\times0.177}{0.075}\right)=1-e^{-4.44}\approx98.8\%
+   $$
 
 **（3）6-15 提效**：原 $\eta_1=95\%$，$\omega$ 加倍：
 
-1. **$A\omega/q_V=-\ln(1-0.95)=-\ln0.05\approx2.996$**；
+1. 原比集尘面积：
+
+   $$
+   \frac{A\omega}{q_V}=-\ln(1-0.95)=-\ln0.05\approx2.996
+   $$
+
 2. 加倍后 $=5.991$；
-3. **$\eta_2=1-\exp(-5.991)\approx99.75\%$**。
+3. 新效率：
+
+   $$
+   \eta_2=1-\exp(-5.991)\approx99.75\%
+   $$
 
 **变形**：给 $\eta$ 反求 $A/q_V$ 或 $\omega$；给 $\omega$ 和 $A/q_V$ 求 $\eta$；给处理风量和 $\eta$ 求所需集尘面积；结合比电阻判断是否需要调质。
 
@@ -1208,12 +1785,41 @@ comment: true
 **解（按步骤写；考试会给 ξ、α、μ 等参数或指定取值）**：
 
 1. **$v_F$**：按滤料和清灰方式选取（逆气流反吹＋涤纶绒布常取 0.6—0.9 m/min，以题目/教材表为准；下以 $v_F=0.9\ \mathrm{m/min}$ 示例）。
-2. **最大粉尘负荷 $m_{\max}$**：由 $\Delta p=(\xi+\alpha m)\mu v_F\le\Delta p_{\max}$ 反解
-   **$\displaystyle m_{\max}=\left[\Delta p_{\max}/(\mu v_F)-\xi\right]/\alpha$**（注意 $v_F$ 换成 m/s、$\mu$ 用 Pa·s、$\xi$ 用 $\mathrm{m^{-1}}$、$\alpha$ 用 m/kg）。
+2. **最大粉尘负荷 $m_{\max}$**：由 $\Delta p=(\xi+\alpha m)\mu v_F\le\Delta p_{\max}$ 反解：
+
+   $$
+   m_{\max}=\frac{\dfrac{\Delta p_{\max}}{\mu v_F}-\xi}{\alpha}
+   $$
+
+   （注意 $v_F$ 换成 m/s、$\mu$ 用 Pa·s、$\xi$ 用 $\mathrm{m^{-1}}$、$\alpha$ 用 m/kg）。
 3. **压力损失**：取设计负荷 $m$（$\le m_{\max}$）代回 $\Delta p=(\xi+\alpha m)\mu v_F$，校核 $\le1200\ \mathrm{Pa}$。
-4. **最大清灰周期**：**$t_{\max}=m_{\max}/(c\cdot v_F)$**（$c=6\ \mathrm{g/m^3}=6\times10^{-3}\ \mathrm{kg/m^3}$，$v_F$ 用 m/s，$t$ 为 s）。
-5. **过滤面积**：**$A=Q/(60v_F)=10000/(60\times0.9)\approx185.2\ \mathrm{m^2}$**（示例；若题查表取 $v_F=0.6\ \mathrm{m/min}$，则 $A\approx277.8\ \mathrm{m^2}$）。
-6. **滤袋尺寸与条数**：选 $D=0.15\ \mathrm{m}$、$L=3\ \mathrm{m}$，单袋面积 **$A_1=\pi DL=\pi\times0.15\times3\approx1.414\ \mathrm{m^2}$**；$n=A/A_1=185.2/1.414\approx131$ → 向上取整 **132 条**（若 $A=277.8\ \mathrm{m^2}$，则 $n\approx197$ 条）；校核长径比 $L/D=20$、安装空间、过滤速度是否在推荐范围。
+4. **最大清灰周期**：
+
+   $$
+   t_{\max}=\frac{m_{\max}}{c\cdot v_F}
+   $$
+
+   （$c=6\ \mathrm{g/m^3}=6\times10^{-3}\ \mathrm{kg/m^3}$，$v_F$ 用 m/s，$t$ 为 s）。
+5. **过滤面积**：
+
+   $$
+   A=\frac{Q}{60v_F}=\frac{10000}{60\times0.9}\approx185.2\ \mathrm{m^2}
+   $$
+
+   （示例；若题查表取 $v_F=0.6\ \mathrm{m/min}$，则 $A\approx277.8\ \mathrm{m^2}$）。
+6. **滤袋尺寸与条数**：选 $D=0.15\ \mathrm{m}$、$L=3\ \mathrm{m}$，单袋面积：
+
+   $$
+   A_1=\pi DL=\pi\times0.15\times3\approx1.414\ \mathrm{m^2}
+   $$
+
+   条数：
+
+   $$
+   n=\frac{A}{A_1}=\frac{185.2}{1.414}\approx131
+   $$
+
+   → 向上取整 **132 条**（若 $A=277.8\ \mathrm{m^2}$，则 $n\approx197$ 条）；校核长径比 $L/D=20$、安装空间、过滤速度是否在推荐范围。
 
 **变形**：给 $\Delta p_{\max}$ 反求最大清灰周期；给滤袋尺寸求条数；改为脉冲喷吹（$v_F$ 可取更高）比较面积和占地。
 
@@ -1221,31 +1827,103 @@ comment: true
 
 **（1）7-3 双膜阻力**：$k_G=2.74\times10^{-7}\ \mathrm{kmol/(m^2\cdot s\cdot kPa)}$，$k_L=6.94\times10^{-5}\ \mathrm{m/s}$，$H=1.5\ \mathrm{kmol/(m^3\cdot kPa)}$：
 
-- $1/k_G=3.65\times10^{6}$；$1/(Hk_L)=1/(1.5\times6.94\times10^{-5})=9.61\times10^{3}$；
-- $1/K_G\approx3.66\times10^{6}$ → **$K_G\approx2.73\times10^{-7}\ \mathrm{kmol/(m^2\cdot s\cdot kPa)}$**；
+- 气膜阻力 $1/k_G=3.65\times10^{6}$；液膜阻力：
+
+  $$
+  \frac{1}{Hk_L}=\frac{1}{1.5\times6.94\times10^{-5}}=9.61\times10^{3}
+  $$
+
+- 总阻力 $1/K_G\approx3.66\times10^{6}$ → **$K_G\approx2.73\times10^{-7}\ \mathrm{kmol/(m^2\cdot s\cdot kPa)}$**；
 - 气膜阻力占 99.7% → **气膜控制**，强化气相湍流。
 
 **（2）7-20 催化剂装量与管数**：$F_{A0}=250\ \mathrm{mol/min}$，$x=74\%$，$L=6.1\ \mathrm{m}$，$D=3.8\ \mathrm{cm}$，$-r_A=0.15(1-x)$ mol/(kg 催化剂·min)，$\rho_b=580\ \mathrm{kg/m^3}$：
 
-1. **$W=(250/0.15)\times\left[-\ln(1-0.74)\right]=1666.7\times1.347\approx2245\ \mathrm{kg}$**；
-2. **$V_R=2245/580\approx3.87\ \mathrm{m^3}$**；
-3. **$V_1=(\pi/4)\times0.038^2\times6.1\approx6.92\times10^{-3}\ \mathrm{m^3}$**；
-4. **$N=3.87/(6.92\times10^{-3})\approx560$** 根（取整校核）。
+1. 催化剂质量：
+
+   $$
+   W=\frac{250}{0.15}\times\left[-\ln(1-0.74)\right]=1666.7\times1.347\approx2245\ \mathrm{kg}
+   $$
+
+2. 催化剂体积：
+
+   $$
+   V_R=\frac{2245}{580}\approx3.87\ \mathrm{m^3}
+   $$
+
+3. 单管体积：
+
+   $$
+   V_1=\frac{\pi}{4}\times0.038^2\times6.1\approx6.92\times10^{-3}\ \mathrm{m^3}
+   $$
+
+4. 管数：
+
+   $$
+   N=\frac{3.87}{6.92\times10^{-3}}\approx560\ \text{根}
+   $$
+
+   （取整校核）。
 
 **变形**：给空速 SV 用 $V_R=Q/SV$；给目标转化率求 $W$；给单管尺寸求管数；把速率基准改为 mol/(m³ 催化剂·min) 则直接积分得 $V_R$。
 
 #### 计算 8（第 8 章，8-3、8-6 型）流化床 Ca/S 与石灰石湿法物料衡算
 
-**（1）8-3**：$\eta=1-\exp(-0.78R)$：
+**（1）8-3**：
 
-- $\eta=75\%$：**$R=-\ln0.25/0.78\approx1.78$**；
-- $\eta=90\%$：**$R=-\ln0.10/0.78\approx2.95$**。
+$$
+\eta=1-\exp(-0.78R)
+$$
+
+- $\eta=75\%$：
+
+  $$
+  R=-\frac{\ln0.25}{0.78}\approx1.78
+  $$
+
+- $\eta=90\%$：
+
+  $$
+  R=-\frac{\ln0.10}{0.78}\approx2.95
+  $$
 
 **（2）8-6**：脱硫率 90%，煤含硫 3.6%、含灰 7.7%：
 
-1. 每 kg SO₂ 需 CaCO₃ **$=100/64=1.5625\ \mathrm{kg}$**；
-2. 每 t 煤：S 36 kg → 生成 SO₂ 72 kg → 去除 SO₂ **$=72\times0.9=64.8\ \mathrm{kg}$** → 理论 CaCO₃ $=64.8\times1.5625=101.25\ \mathrm{kg}$ → 过量 30%：**$131.6\ \mathrm{kg}\approx132\ \mathrm{kg/t}$** 煤；纯度 95% 时实际 **$139\ \mathrm{kg/t}$** 煤；
-3. 石膏 **$=64.8\times172/64=174.2\ \mathrm{kg}$** → 脱硫污泥（含水 60%，固体占 40%）**$=174.2/0.4=435.4\ \mathrm{kg}$**；灰渣 77 kg；灰渣与脱硫污泥一起排放：**$435.4+77\approx512\ \mathrm{kg}\approx0.51\ \mathrm{t/t}$** 煤。
+1. 每 kg SO₂ 需 CaCO₃：
+
+   $$
+   \frac{100}{64}=1.5625\ \mathrm{kg}
+   $$
+
+2. 每 t 煤：S 36 kg → 生成 SO₂ 72 kg → 去除 SO₂：
+
+   $$
+   72\times0.9=64.8\ \mathrm{kg}
+   $$
+
+   理论 CaCO₃ $=64.8\times1.5625=101.25\ \mathrm{kg}$；过量 30%：
+
+   $$
+   101.25\times1.3=131.6\ \mathrm{kg}\approx132\ \mathrm{kg/t}\ \text{煤}
+   $$
+
+   纯度 95% 时实际 **$139\ \mathrm{kg/t}$** 煤；
+3. 石膏：
+
+   $$
+   64.8\times\frac{172}{64}=174.2\ \mathrm{kg}
+   $$
+
+   脱硫污泥（含水 60%，固体占 40%）：
+
+   $$
+   \frac{174.2}{0.4}=435.4\ \mathrm{kg}
+   $$
+
+   灰渣 77 kg；灰渣与脱硫污泥一起排放：
+
+   $$
+   435.4+77\approx512\ \mathrm{kg}\approx0.51\ \mathrm{t/t}\ \text{煤}
+   $$
 
 **变形**：给烟气量、SO₂ 浓度和排放限值求所需脱硫效率与石灰石耗量；给 Ca/S 和纯度反求；把产物改为 CaSO₃·2H₂O（$M=156$）时换摩尔质量；求石膏产量/污泥量。
 
@@ -1254,18 +1932,48 @@ comment: true
 **（1）9-4**：煤 C 75.9%、H 3.7%、S 0.9%、N 0.9%、O 4.7%、灰 13.9%，$\alpha=1.2$，燃料氮 20% 或 50% 转化为 NO：
 
 1. 100 g 煤：C 6.325、H 3.67、S 0.0281、N 0.0643、O 0.294 mol；
-2. 理论需氧 **$=6.325+3.67/4+0.0281-0.294/2=7.124\ \mathrm{mol}$**；
-3. 实际空气 **$=7.124/0.21\times1.2=40.71\ \mathrm{mol}$**，N₂ $=32.16\ \mathrm{mol}$；过剩 O₂ $=1.425\ \mathrm{mol}$；
+2. 理论需氧：
+
+   $$
+   6.325+\frac{3.67}{4}+0.0281-\frac{0.294}{2}=7.124\ \mathrm{mol}
+   $$
+
+3. 实际空气：
+
+   $$
+   \frac{7.124}{0.21}\times1.2=40.71\ \mathrm{mol}
+   $$
+
+   N₂ $=32.16\ \mathrm{mol}$；过剩 O₂ $=1.425\ \mathrm{mol}$；
 4. 烟气总量 $\approx41.8\ \mathrm{mol}$；
 5. 20% 转化：NO $=0.0643\times0.2=0.0129\ \mathrm{mol}$ → **308 ppm**；
 6. 50% 转化：NO $=0.0322\ \mathrm{mol}$ → **770 ppm**。
 
 **（2）SCR 氨耗与催化剂体积**（设计小问常见）：$Q=2.0\times10^{6}\ \mathrm{Nm^3/h}$，NOₓ 由 350 降到 50 mg/m³（按 NO₂ 计），氨氮比 0.85，空速 $3000\ \mathrm{h^{-1}}$：
 
-- 脱除量 **$=(350-50)\times2.0\times10^{6}=6.0\times10^{8}\ \mathrm{mg/h}=600\ \mathrm{kg/h}$**；
-- 摩尔流量 **$=600/46=13.04\ \mathrm{kmol/h}$**；
-- NH₃ **$=13.04\times0.85\times17\approx188\ \mathrm{kg/h}$**；
-- 催化剂体积 **$V=Q/SV=2.0\times10^{6}/3000\approx667\ \mathrm{m^3}$**。
+- 脱除量：
+
+  $$
+  (350-50)\times2.0\times10^{6}=6.0\times10^{8}\ \mathrm{mg/h}=600\ \mathrm{kg/h}
+  $$
+
+- 摩尔流量（按 NO₂ 计）：
+
+  $$
+  \frac{600}{46}=13.04\ \mathrm{kmol/h}
+  $$
+
+- NH₃ 耗量：
+
+  $$
+  13.04\times0.85\times17\approx188\ \mathrm{kg/h}
+  $$
+
+- 催化剂体积：
+
+  $$
+  V=\frac{Q}{SV}=\frac{2.0\times10^{6}}{3000}\approx667\ \mathrm{m^3}
+  $$
 - 若用尿素：尿素摩尔流量≈NOₓ 摩尔流量/2（1 mol 尿素还原 2 mol NO），质量流量 $=n\times60$，再乘过量系数。
 
 **变形**：给 NOₓ 以 ppm 表示，先换成 mg/m³（$\mathrm{mg/m^3}=\mathrm{ppm}\times46/22.4$，按 NO₂）；给去除率求氨耗；给催化剂层数/空速求体积；SNCR 尿素耗量按 1 mol 尿素还原 2 mol NO 且实际过量。
@@ -1274,14 +1982,37 @@ comment: true
 
 **（1）10-2**：40 ℃，苯 30%、甲苯 70%（摩尔分数），总压 101.325 kPa；$p^*_{\text{苯}}\approx24.3\ \mathrm{kPa}$、$p^*_{\text{甲苯}}\approx7.9\ \mathrm{kPa}$：
 
-- $p_{\text{苯}}=0.3\times24.3=7.29\ \mathrm{kPa}$；$p_{\text{甲苯}}=0.7\times7.9=5.53\ \mathrm{kPa}$；
-- **$y_{\text{苯}}=7.29/101.325\approx7.2\%$**；**$y_{\text{甲苯}}=5.53/101.325\approx5.5\%$**。
+- 分压：
+
+  $$
+  p_{\text{苯}}=0.3\times24.3=7.29\ \mathrm{kPa},\qquad p_{\text{甲苯}}=0.7\times7.9=5.53\ \mathrm{kPa}
+  $$
+
+- 气相摩尔分数：
+
+  $$
+  y_{\text{苯}}=\frac{7.29}{101.325}\approx7.2\%,\qquad y_{\text{甲苯}}=\frac{5.53}{101.325}\approx5.5\%
+  $$
 
 **（2）10-3**：1 mm 油膜，$\rho=1\ \mathrm{g/cm^3}$，$M=400\ \mathrm{g/mol}$，$p=10^{-4}\ \mathrm{Pa}$，蒸发速率 $=0.5p/p_0\ \mathrm{mol/(m^2\cdot s)}$：
 
-- 单位面积油量 **$=0.001\times1000=1\ \mathrm{kg/m^2}=2.5\ \mathrm{mol/m^2}$**；
-- 蒸发速率 **$=0.5\times10^{-4}/101325\approx4.93\times10^{-10}\ \mathrm{mol/(m^2\cdot s)}$**；
-- **$t=2.5/(4.93\times10^{-10})\approx5.1\times10^{9}\ \mathrm{s}\approx160$** 年。
+- 单位面积油量：
+
+  $$
+  0.001\times1000=1\ \mathrm{kg/m^2}=2.5\ \mathrm{mol/m^2}
+  $$
+
+- 蒸发速率：
+
+  $$
+  \frac{0.5\times10^{-4}}{101325}\approx4.93\times10^{-10}\ \mathrm{mol/(m^2\cdot s)}
+  $$
+
+- 蒸发时间：
+
+  $$
+  t=\frac{2.5}{4.93\times10^{-10}}\approx5.1\times10^{9}\ \mathrm{s}\approx160\ \text{年}
+  $$
 
 **（3）10-7**：丙烷 $\ce{C3H8 + 5O2 -> 3CO2 + 4H2O}$，空气量为理论量 125%：
 
@@ -1290,7 +2021,12 @@ comment: true
 - 100 mol 丙烷需 **2976 mol 空气**。
 
 **（4）一级动力学补充**：若 $k=0.5\ \mathrm{s^{-1}}$，要求去除 99.9%：
-**$t=-\ln(1-0.999)/0.5=6.908/0.5\approx13.8\ \mathrm{s}$**；若求 99% 则 $t=4.605/0.5\approx9.21\ \mathrm{s}$。
+
+$$
+t=-\frac{\ln(1-0.999)}{0.5}=\frac{6.908}{0.5}\approx13.8\ \mathrm{s}
+$$
+
+若求 99% 则 $t=4.605/0.5\approx9.21\ \mathrm{s}$。
 
 **变形**：给冷凝温度求残余浓度/去除率（需给饱和蒸气压或克-克方程）；给 $k(T)$ 用阿累尼乌斯求另一温度下的 $k$；由 $V=q_Vt$ 求燃烧室体积；把“空气量”换成“烟气量”（加过量空气和燃料产物）。
 
@@ -1334,29 +2070,112 @@ comment: true
 
 *（1）脱硫系统*
 
-- 目标效率：**$\eta_{\mathrm{SO_2}}=(1800-35)/1800\approx98.1\%$**。
-- SO₂ 去除量 **$=(1800-35)\ \mathrm{mg/m^3}\times2.0\times10^{6}\ \mathrm{m^3/h}=3.53\times10^{9}\ \mathrm{mg/h}=3530\ \mathrm{kg/h}$**。
-- 石灰石耗量 **$=3530\times(100/64)\times(\mathrm{Ca/S}=1.05)/0.95\approx3530\times1.5625\times1.105\approx6097\ \mathrm{kg/h}\approx6.1\ \mathrm{t/h}$**。
-- 石膏产量 **$=3530\times(172/64)\approx9487\ \mathrm{kg/h}\approx9.5\ \mathrm{t/h}$**。
-- 浆液循环量（L/G 取 10 L/m³）：**$2.0\times10^{6}\times10/1000=20000\ \mathrm{m^3/h}$**。
+- 目标效率：
+
+  $$
+  \eta_{\mathrm{SO_2}}=\frac{1800-35}{1800}\approx98.1\%
+  $$
+
+- SO₂ 去除量：
+
+  $$
+  (1800-35)\ \mathrm{mg/m^3}\times2.0\times10^{6}\ \mathrm{m^3/h}=3.53\times10^{9}\ \mathrm{mg/h}=3530\ \mathrm{kg/h}
+  $$
+
+- 石灰石耗量：
+
+  $$
+  3530\times\frac{100}{64}\times\frac{\mathrm{Ca/S}=1.05}{0.95}\approx3530\times1.5625\times1.105\approx6097\ \mathrm{kg/h}\approx6.1\ \mathrm{t/h}
+  $$
+
+- 石膏产量：
+
+  $$
+  3530\times\frac{172}{64}\approx9487\ \mathrm{kg/h}\approx9.5\ \mathrm{t/h}
+  $$
+
+- 浆液循环量（L/G 取 10 L/m³）：
+
+  $$
+  2.0\times10^{6}\times\frac{10}{1000}=20000\ \mathrm{m^3/h}
+  $$
+
 - 吸收塔校核：按烟气流速约 3 m/s、塔内工况烟气量估算塔径；脱硫系统阻力约 2—3 kPa，计入风机能耗。
 
 *（2）脱硝系统（SCR）*
 
-- 目标效率：**$\eta_{\mathrm{NO_x}}=(350-50)/350\approx85.7\%$**。
-- NOₓ 去除量 **$=300\ \mathrm{mg/m^3}\times2.0\times10^{6}=6.0\times10^{8}\ \mathrm{mg/h}=600\ \mathrm{kg/h}$**。
-- 按 NO₂ 计摩尔流量：**$600/46\approx13.04\ \mathrm{kmol/h}$**。
-- 氨耗（$\mathrm{NH_3/NO_x}=0.85$）：**$13.04\times0.85\times17\approx188\ \mathrm{kg/h}$**。
-- 催化剂体积（空速 $3000\ \mathrm{h^{-1}}$）：**$V=2.0\times10^{6}/3000\approx667\ \mathrm{m^3}$**（按层数/截面再分档布置）。
+- 目标效率：
+
+  $$
+  \eta_{\mathrm{NO_x}}=\frac{350-50}{350}\approx85.7\%
+  $$
+
+- NOₓ 去除量：
+
+  $$
+  300\ \mathrm{mg/m^3}\times2.0\times10^{6}=6.0\times10^{8}\ \mathrm{mg/h}=600\ \mathrm{kg/h}
+  $$
+
+- 按 NO₂ 计摩尔流量：
+
+  $$
+  \frac{600}{46}\approx13.04\ \mathrm{kmol/h}
+  $$
+
+- 氨耗（$\mathrm{NH_3/NO_x}=0.85$）：
+
+  $$
+  13.04\times0.85\times17\approx188\ \mathrm{kg/h}
+  $$
+
+- 催化剂体积（空速 $3000\ \mathrm{h^{-1}}$）：
+
+  $$
+  V=\frac{2.0\times10^{6}}{3000}\approx667\ \mathrm{m^3}
+  $$
+
+  （按层数/截面再分档布置）。
 - 校核：氨逃逸 $\le2.5\ \mathrm{mg/m^3}$；SO₂/SO₃ 转化率控制；空预器防硫酸氢铵堵塞。
 
 *（3）除尘系统*
 
-- 目标效率：**$\eta_{\text{尘}}=1-10/12000\approx99.92\%$**。
-- 袋式部分：**$Q=2.0\times10^{6}/60=33333\ \mathrm{m^3/min}$**；取 $v_F=1.0\ \mathrm{m/min}$ → **$A=33333/1.0=33333\ \mathrm{m^2}$**。
-- 电除尘校核：取有效驱进速度 $\omega=0.1\ \mathrm{m/s}$，**$q_V=2.0\times10^{6}/3600\approx555.6\ \mathrm{m^3/s}$**；
-  - **$A/q_V=-\ln(1-0.9992)/0.1=-\ln(0.0008)/0.1\approx71.3\ \mathrm{s/m}$**；
-  - **$A\approx71.3\times555.6\approx39600\ \mathrm{m^2}$**，比袋式还大，且高比电阻时不稳定 → 选电袋复合更合理。
+- 目标效率：
+
+  $$
+  \eta_{\text{尘}}=1-\frac{10}{12000}\approx99.92\%
+  $$
+
+- 袋式部分：
+
+  $$
+  Q=\frac{2.0\times10^{6}}{60}=33333\ \mathrm{m^3/min}
+  $$
+
+  取 $v_F=1.0\ \mathrm{m/min}$ →
+
+  $$
+  A=\frac{33333}{1.0}=33333\ \mathrm{m^2}
+  $$
+
+- 电除尘校核：取有效驱进速度 $\omega=0.1\ \mathrm{m/s}$，
+
+  $$
+  q_V=\frac{2.0\times10^{6}}{3600}\approx555.6\ \mathrm{m^3/s}
+  $$
+
+  - 比集尘面积：
+
+    $$
+    \frac{A}{q_V}=-\frac{\ln(1-0.9992)}{0.1}=-\frac{\ln(0.0008)}{0.1}\approx71.3\ \mathrm{s/m}
+    $$
+
+  - 集尘面积：
+
+    $$
+    A\approx71.3\times555.6\approx39600\ \mathrm{m^2}
+    $$
+
+    比袋式还大，且高比电阻时不稳定 → 选电袋复合更合理。
 
 **第四步：达标校核表**
 
@@ -1398,7 +2217,25 @@ comment: true
 - **石灰石-石膏湿法设计**：给定 $Q$、进口 SO₂、排放限值 → $\eta=(C_{\text{in}}-C_{\text{limit}})/C_{\text{in}}$ → 去除量 $=Q(C_{\text{in}}-C_{\text{limit}})$ → 石灰石 $=$ 去除量 $\times(100/64)\times(\mathrm{Ca/S})/$ 纯度 → 石膏 $=$ 去除量 $\times(172/64)$ → 浆液循环量 $=Q\times(L/G)$ → 吸收塔直径按空塔气速（3 m/s 左右）估算 → 校核出口 SO₂、pH、Ca/S、L/G、石膏品质。
 - **SCR 设计**：给定 $Q$、进出口 NOₓ、氨氮比、空速 → $\eta$ → 去除量 → NOₓ 摩尔流量（按 NO₂/46）→ NH₃ 耗量 $\times17$ → 催化剂体积 $V=Q/SV$ → 催化剂层数/截面 → 校核氨逃逸、SO₂/SO₃ 转化、阻力、温度窗口；若用尿素，按 1 mol 尿素还原 2 mol NO 换算。
 - **VOC 治理设计**：先判断浓度/风量 → 高浓度小风量选冷凝回收（必要时＋吸附/燃烧精处理）；低浓度大风量选“吸附浓缩＋RTO/RCO”；冷凝温度在露点与泡点之间、尽量靠近泡点；燃烧按三 T、一级动力学 $t=-\ln(1-X)/k$、$V=Q_{\text{工况}}\times t$ 设计燃烧室；校核出口浓度、停留时间、辅助燃料、防爆。
-  - 示例：$Q=10000\ \mathrm{Nm^3/h}$，甲苯 3000 mg/m³，要求 60 mg/m³（总去除率 98%）。若冷凝段先去 90% → 300 mg/m³，再接热力燃烧去 80% → 60 mg/m³；设 760 ℃时 $k=2\ \mathrm{s^{-1}}$，$t=-\ln(0.2)/2\approx0.805\ \mathrm{s}$；760 ℃工况烟气量 $Q\approx10000\times(1033/273)\approx37839\ \mathrm{m^3/h}\approx10.51\ \mathrm{m^3/s}$；燃烧室体积 $V=10.51\times0.805\approx8.46\ \mathrm{m^3}$，取 1.2 倍余量 $\approx10.2\ \mathrm{m^3}$（$k$ 为示例假设值，考试按题给数据算）。
+  - 示例：$Q=10000\ \mathrm{Nm^3/h}$，甲苯 3000 mg/m³，要求 60 mg/m³（总去除率 98%）。若冷凝段先去 90% → 300 mg/m³，再接热力燃烧去 80% → 60 mg/m³；设 760 ℃时 $k=2\ \mathrm{s^{-1}}$：
+
+    $$
+    t=-\frac{\ln(0.2)}{2}\approx0.805\ \mathrm{s}
+    $$
+
+    760 ℃工况烟气量：
+
+    $$
+    Q\approx10000\times\frac{1033}{273}\approx37839\ \mathrm{m^3/h}\approx10.51\ \mathrm{m^3/s}
+    $$
+
+    燃烧室体积：
+
+    $$
+    V=10.51\times0.805\approx8.46\ \mathrm{m^3}
+    $$
+
+    取 1.2 倍余量 $\approx10.2\ \mathrm{m^3}$（$k$ 为示例假设值，考试按题给数据算）。
 
 ***
 
